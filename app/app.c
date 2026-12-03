@@ -262,7 +262,7 @@ static void say_sound(void)
 {
     uint8_t f[48];
     uint32_t n = 0, i;
-    const char *s = set.c.out ? PRESET_NAME[set.c.preset] : "BIG SCREEN CLASSICAL";
+    const char *s = PRESET_NAME[set.c.preset];   /* in both sounds: the spyglass shows it */
     f[n++] = 0xF0; f[n++] = 0x7D; f[n++] = 'F'; f[n++] = 'S'; f[n++] = 2;
     for (i = 0; s[i] && n < 46u; i++)
         f[n++] = (uint8_t)(s[i] & 0x7F);
@@ -303,6 +303,7 @@ static void key_note(uint32_t src, int32_t note, uint32_t vel)
     }
 }
 
+static uint32_t vel_avg = 90u;           /* the analog keys' recent touch */
 static void input(void)
 {
     uint32_t keys, btn = plat_buttons(), k;
@@ -313,7 +314,15 @@ static void input(void)
         uint32_t bit = 1u << k;
         int32_t note = 53 + (int32_t)k + 12 * set.oct;
         if ((keys & bit) && !(ui.keys & bit)) {
-            uint32_t v = touch_vel(k);
+            uint32_t v;
+            if ((plat_analog_mask() >> k) & 1u) {   /* keys F3..C5 (the two analog rows): their own velocity */
+                v = touch_vel(k);
+                if (v)
+                    vel_avg = (vel_avg * 3u + v + 2u) / 4u;
+            } else                         /* the top row (C#5..G5) has no converter: its probe reads the key before
+                                            * it has landed, so soft and dark (a muffled attack); it plays at the
+                                            * touch the analog keys have had lately */
+                v = vel_avg;
             key_note(k, note, v ? v : 90u);
             ui.redraw |= R_KEYS | R_FOOT;
         } else if (!(keys & bit) && (ui.keys & bit)) {
@@ -443,8 +452,7 @@ static void input(void)
         case EN_PRESET:
             set.c.preset = (uint8_t)((set.c.preset + NPRESET + (e > 0 ? 1u : NPRESET - 1u)) % NPRESET);
             changed(R_INFO);
-            if (set.c.out)
-                say_sound();
+            say_sound();
             app_say(PRESET_FAMILY[set.c.preset], PRESET_NAME[set.c.preset]);
             break;
         case EN_ALGO:
@@ -459,8 +467,7 @@ static void input(void)
             set.c.preset = PC()->preset;     /* the piece's own instrument and tempo (change them after) */
             set.c.tempo = PC()->tempo;
             changed(R_INFO | R_FOOT | R_STAFF);
-            if (set.c.out)
-                say_sound();
+            say_sound();
             app_say(PC()->who, PC()->name);
             break;
         case EN_K1:
@@ -502,6 +509,7 @@ static void input(void)
             else if ((st & 0xF0u) == 0xC0u) {   /* a program change: the instrument */
                 set.c.preset = (uint8_t)(d1 % NPRESET);
                 changed(R_INFO);
+                say_sound();
             } else if ((st & 0xF0u) == 0xB0u && d1 == 64u) {
                 set.c.pedal = d2 >= 64u;
                 eng_set(&set.c);
@@ -818,8 +826,9 @@ void app_frame(void)
     int32_t pos;
     static uint32_t named_t;
     input();
-    if (set.c.out && now - named_t >= 3000u) {   /* BIG SCREEN: the sound's name again now and then (a computer plugged
-        named_t = now;                            * in later, the app restarted: it always knows the instrument) */
+    if (now - named_t >= 3000u) {        /* BIG SCREEN: the sound's name again now and then (a computer plugged
+                                          * in later, the app restarted: it always knows the instrument) */
+        named_t = now;
         say_sound();
     }
     if (ann_on() && ann_where()) {

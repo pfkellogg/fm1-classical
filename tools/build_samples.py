@@ -168,7 +168,8 @@ def pick_files(patterns, prefer, rng, nz, octave=None):
     dynamic kept for each note, then nz notes spread over the range"""
     groups = [patterns] if isinstance(patterns, str) else patterns
     by_note = {}
-    for pat in groups:                   # (each folder its own numbering)
+    for gi, pat in enumerate(groups):    # (each folder its own numbering; where two overlap, the later one's notes:
+                                         #  STRINGS' violins from their lowest note up, the cellos only below them)
         files = [p for p in sorted(glob.glob(pat)) if name_midi(p) is not None]
         meas = {}
         for path in files:
@@ -183,8 +184,14 @@ def pick_files(patterns, prefer, rng, nz, octave=None):
             n = name_midi(path) + off
             c = meas[path][1] if meas[path][0] == n else 0
             rank = next((i for i, t in enumerate(prefer) if t in os.path.basename(path)), len(prefer))
-            if rng[0] - 6 <= n <= rng[1] + 6 and (n not in by_note or rank < by_note[n][0]):
-                by_note[n] = (rank, path, c)
+            key = (-gi, rank)
+            if rng[0] - 6 <= n <= rng[1] + 6 and (n not in by_note or key < by_note[n][0]):
+                by_note[n] = (key, path, c)
+    lows = {}                            # each folder's lowest note: an earlier folder only below a later one's
+    for n, (key, path, c) in by_note.items():
+        lows[-key[0]] = min(lows.get(-key[0], 999), n)
+    by_note = {n: v for n, v in by_note.items()
+               if all(n < lo for g, lo in lows.items() if g > -v[0][0])}
     notes = sorted(by_note)
     chosen = []
     gap = max(3, int((rng[1] - rng[0]) / nz * 0.6))   # (no two zones close together: each covers its own notes)
