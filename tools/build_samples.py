@@ -18,7 +18,7 @@ Sources (all free to use):
                VCSL, the Versilian Community Sample Library (CC0; the organ sampled by Simon Dalzell of Ivy Audio)
   choir        rendered from GeneralUser GS (S. Christian Collins) by tools/render_gs.py
 Usage: build_samples.py   (writes app/samples.c, app/samples.h, app/res.bin and prints the budget)"""
-import glob, os, re, struct
+import glob, os, re, struct, sys
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 
@@ -28,7 +28,8 @@ VSCO, VCSL = SRC + '/VSCO-2-CE', SRC + '/VCSL'
 RENDER = os.path.join(HERE, '..', 'samples', 'render')
 PIANO = os.path.expanduser('~/Library/Application Support/FM-1 Big Screen Lab/sounds/piano')
 APP = os.path.join(HERE, '..', 'app')
-RATE = 22050
+BASIC = '--basic' in sys.argv          # BASIC: a small download, everything in the code area (no resource region)
+RATE = 16000 if BASIC else 22050
 CODE_MAX = 436 * 1024                    # what the code area has room for, beside the firmware
 RES_MAX = 282624 - 32 - 1024             # the resource region (0x97000 .. 0xDC000), less its header
 
@@ -222,7 +223,10 @@ def notes_for(spec, rng, nz):
     kind = spec[0]
     if kind in ('salamander', 'render'):
         out = []
-        for r in spec[2]:
+        notes = spec[2]
+        if len(notes) > nz:              # BASIC: nz of them, spread over the range
+            notes = [notes[round(i * (len(notes) - 1) / (nz - 1))] for i in range(nz)] if nz > 1 else [notes[len(notes) // 2]]
+        for r in notes:
             for ext in ('flac', 'wav'):
                 p = f'{spec[1]}/{r:03d}.{ext}'
                 if os.path.exists(p):
@@ -237,6 +241,11 @@ def notes_for(spec, rng, nz):
 def main():
     banks, zones, insts, report = [bytearray(), bytearray()], [], [], []
     for name, spec, rng, nz, secs, kind, loop_s, bank in INST:
+        if BASIC:                        # fewer, shorter notes, all in the code area
+            nz = 3 if name == 'PIANO' else 2
+            secs = min(secs, 0.42 if kind == 'sustain' else 0.34)
+            loop_s = min(loop_s, secs * 0.45)
+            bank = 0
         picked = notes_for(spec, rng, nz)
         raw = [(n, mono(p), c) for n, p, c in picked]
         zs = [(n, zone(x, sr, n, secs, kind, loop_s), c) for n, (x, sr), c in raw]
@@ -274,7 +283,7 @@ def main():
     open(os.path.join(APP, 'samples.h'), 'w').write(
         '/* SPDX-License-Identifier: MIT\n * BIG SCREEN CLASSICAL: the sampled instruments (app/samples.c, app/res.bin; tools/build_samples.py) */\n'
         '#pragma once\n#include <stdint.h>\n'
-        f'#define SMP_RATE {RATE}\n#define SMP_NINST {len(insts)}\n#define SMP_RES_LEN {len(banks[1])}u\n'
+        f'#define SMP_EDITION "{"BASIC" if BASIC else "RICH"}"\n#define SMP_RATE {RATE}\n#define SMP_NINST {len(insts)}\n#define SMP_RES_LEN {len(banks[1])}u\n'
         + ''.join(f'#define SI_{n} {i}\n' for i, (n, *_) in enumerate(insts)) +
         'typedef struct {\n    uint32_t off, n, ls, le;   /* bytes into its bank; samples; the loop [ls, le] */\n'
         '    int16_t pred;              /* the coder at the loop\'s start */\n    uint8_t idx, root;\n'
@@ -283,7 +292,10 @@ def main():
         'typedef struct {\n    const char *name;\n    uint8_t first, n, sustain;\n} smp_inst_t;\n'
         f'extern const uint8_t SMP_DATA[{len(banks[0])}];\nextern const smp_zone_t SMP_ZONES[{len(zones)}];\n'
         'extern const smp_inst_t SMP_INST[SMP_NINST];\n')
-    open(os.path.join(APP, 'res.bin'), 'wb').write(bytes(banks[1]))
+    if BASIC:
+        if os.path.exists(os.path.join(APP, 'res.bin')): os.remove(os.path.join(APP, 'res.bin'))
+    else:
+        open(os.path.join(APP, 'res.bin'), 'wb').write(bytes(banks[1]))
     print(f'code area {len(banks[0]) / 1024:.1f} KB, resource region {len(banks[1]) / 1024:.1f} KB, {len(zones)} zones')
 
 

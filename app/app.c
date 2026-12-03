@@ -60,6 +60,8 @@ static void settings_load(void)
         settings_defaults();
     set.c.pedal = 0;
     set.c.metro = 0;
+    if (eng_basic())
+        set.c.out = 0;                   /* BASIC plays its own sound (a Rich's saved BIG SCREEN does not carry over) */
 }
 
 /* ------------------------------------------------------------------- play --- */
@@ -173,6 +175,7 @@ static struct {
     uint32_t seen_hist, seen_snd[4], staff_t, seen_lit;
     uint32_t glo_t;                      /* GLO went down (0: not held) */
     uint8_t glo_held;                    /* its hold already changed concert pitch */
+    uint32_t need_until;                 /* BASIC: the "needs the Rich samples" panel, flashing until then */
     int32_t seen_pos;
 } ui;
 
@@ -414,7 +417,11 @@ static void input(void)
                 app_say("CONCERT PITCH", t);
             }
         } else {
-            if (!ui.glo_held) {
+            if (!ui.glo_held && eng_basic() && !set.c.out) {   /* BASIC: BIG SCREEN sound is Rich's */
+                ui.need_until = plat_ms() + 6000u;
+                ui.redraw |= R_STAFF;
+                app_say("NEEDS RICH", "AIKELLOGG.COM/CLASSICAL");
+            } else if (!ui.glo_held) {
                 set.c.out = (uint8_t)!set.c.out;
                 changed(R_INFO | R_FOOT);
                 say_sound();
@@ -543,7 +550,7 @@ static void draw_head(void)
         x = cv_text(x, 4, &FONT_XS, ui.msg[0], C_GOLD);
         cv_text(x + 6, 4, &FONT_XS, ui.msg[1], C_CREAM);
     } else {
-        const char *t = "BIG SCREEN CLASSICAL";
+        const char *t = eng_basic() ? "BIG SCREEN CLASSICAL BASIC" : "BIG SCREEN CLASSICAL";
         cv_text((240 - text_w(&FONT_XS, t)) / 2, 4, &FONT_XS, t, C_GOLD);
     }
     cv_rect(0, 22, 240, 2, C_GOLD);
@@ -651,9 +658,29 @@ static void staff_lines(void)
     clef(TREBLE, 17, 8, T_E4 - 34, 2, C_INK);
     clef(BASS, 8, 8, B_G2 - 28, 2, C_INK);
 }
+/* BASIC, GLO pressed: BIG SCREEN sound needs the Rich samples, and where to get them (flashing) */
+static void draw_need_rich(void)
+{
+    static const char *const L[4] = {"BIG SCREEN SOUND", "NEEDS THE RICH SAMPLES", "DOWNLOAD RICH:", "AIKELLOGG.COM/CLASSICAL"};
+    int on = (plat_ms() / 400u) & 1u;
+    uint32_t i;
+    cv_begin(240, ST_H, on ? C_GOLD : C_WINE);
+    cv_rect(3, 3, 234, ST_H - 6, on ? C_WINE : C_GOLD);
+    cv_rect(7, 7, 226, ST_H - 14, on ? C_GOLD : C_WINE);
+    for (i = 0; i < 4u; i++) {
+        const felucca_font_t *f = text_w(&FONT_B, L[i]) <= 216 ? &FONT_B : &FONT_S;
+        cv_text((240 - text_w(f, L[i])) / 2, (int32_t)(ST_H / 2 - 52 + i * 26), f, L[i], on ? C_WINE : C_CREAM);
+    }
+    cv_blit(0, ST_Y);
+}
+
 static void draw_staff(void)
 {
     uint32_t snd[4], k;
+    if (plat_ms() < ui.need_until) {
+        draw_need_rich();
+        return;
+    }
     cv_begin(240, ST_H, C_PAPER);
     staff_lines();
     if (mode != M_FREE) {                /* a piece: its notes ahead, the playhead (or LEARN's waiting notes) */
@@ -778,8 +805,10 @@ void app_ui_init(void)
 {
     lcd_fill(0, 0, 240, 240, C_NIGHT);
     ui.redraw = R_ALL;
-    if (!eng_have_res())
+    if (eng_needs_res() && !eng_have_res())
         app_say("SOME SOUNDS MISSING", "INSTALL THE RESOURCES");
+    else if (eng_basic())
+        app_say("BASIC", "RICH: AIKELLOGG.COM/CLASSICAL");
     ui.seen_pos = -2;
 }
 
@@ -796,7 +825,7 @@ void app_frame(void)
     if (ann_on() && ann_where()) {
         char t[96];
         t[0] = 0;
-        text_cat(t, "BIG SCREEN CLASSICAL. ");
+        text_cat(t, eng_basic() ? "BIG SCREEN CLASSICAL BASIC. " : "BIG SCREEN CLASSICAL. ");
         text_cat(t, PRESET_NAME[set.c.preset]);
         text_cat(t, ". ");
         text_cat(t, TEMP_NAME[set.c.temp]);
@@ -823,6 +852,16 @@ void app_frame(void)
     for (k = 0; k < 4u; k++)
         if (snd[k] != ui.seen_snd[k])
             ui.redraw |= R_KEYS;
+    if (ui.need_until) {                 /* the flashing panel: every 400 ms, then the staff back */
+        static uint32_t blink;
+        if (now >= ui.need_until) {
+            ui.need_until = 0;
+            ui.redraw |= R_STAFF;
+        } else if (now / 400u != blink) {
+            blink = now / 400u;
+            ui.redraw |= R_STAFF;
+        }
+    }
     if (ui.redraw & R_HEAD)
         draw_head();
     if (ui.help) {

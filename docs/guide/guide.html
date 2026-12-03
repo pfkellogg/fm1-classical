@@ -42,7 +42,7 @@ code { font: 10.5pt Menlo, monospace; background: var(--cream); padding: 0 3pt; 
 <body>
 
 <section class="page">
-  <div class="kicker">Free firmware for the M-VAVE FM-1 · Version 1.0</div>
+  <div class="kicker">Free firmware for the M-VAVE FM-1 · Version 1.1 · Basic and Rich</div>
   <h1>BIG SCREEN<br>CLASSICAL</h1>
   <div class="cover">
     <img class="screen" src="screen-playing.png" alt="The FM-1 screen playing the Prelude in C on a harpsichord">
@@ -120,22 +120,23 @@ code { font: 10.5pt Menlo, monospace; background: var(--cream); padding: 0 3pt; 
 </section>
 
 <section class="page">
-  <h2>Installing</h2>
-  <div class="note"><b>Back up your FM-1 first.</b> To go back later, restore the backup with M-Flasher.</div>
+  <h2>Installing: Basic or Rich</h2>
+  <table>
+    <tr><th></th><th>BASIC</th><th>RICH</th></tr>
+    <tr><td class="k">Download</td><td>617 KB, one file</td><td>1.1 MB, with its instruments</td></tr>
+    <tr><td class="k">Recorded notes</td><td>25, a third of a second each</td><td>71, up to 1.5 seconds each</td></tr>
+    <tr><td class="k">Sound</td><td>Good for learning; the high and low notes thinner</td><td>Fuller, closer to the real instruments</td></tr>
+    <tr><td class="k">GLO</td><td>Shows that BIG SCREEN sound needs Rich</td><td>BIG SCREEN sound</td></tr>
+  </table>
+  <p style="margin-top:8pt">Everything else is the same: 21 instruments, tunings, rooms, tracking, pieces and LEARN.</p>
   <ol>
-    <li>Download <b>big-screen-classical.fwsc</b> and <b>big-screen-classical-res.bin</b> from aikellogg.com/classical or the GitHub release.</li>
-    <li>Install the firmware with M-Flasher (SLOOP users: hold OCT- and OCT+ for 5 seconds instead of download-mode).</li>
-    <li>Write the instrument file (the harpsichord, harp, organ, bells, pizzicato and choir live there).</li>
-    <li>Restart the FM-1. It appears as <b>CLASSICAL FM-1</b>.</li>
+    <li>Plug the FM-1 in with USB. Open <b>aikellogg.com/classical</b> in Chrome or Edge.</li>
+    <li>Click <b>Install BASIC</b> or <b>Install RICH</b>, then <b>Install</b>. Allow MIDI when Chrome asks.</li>
+    <li>The FM-1 restarts on BIG SCREEN CLASSICAL.</li>
   </ol>
-<pre>M-Flasher download-mode
-M-Flasher backup ~/Documents/M-Flasher/backups
-M-Flasher firmware big-screen-classical.fwsc --yes --restart
-python3 base/tools/fm1_resources.py big-screen-classical-res.bin --port "CLASSICAL FM-1"
-M-Flasher download-mode &amp;&amp; M-Flasher restart</pre>
-  <p>Without step 3, six instruments are silent and the screen says so.</p>
+  <div class="note"><b>Basic to Rich:</b> with Basic on the FM-1, open Install RICH and click Install. It updates itself, keeps your settings and writes the instruments. No M-Flasher, no buttons to hold.<br><b>From another firmware,</b> back it up first with M-Flasher.</div>
 
-  <h3>BIG SCREEN sound</h3>
+  <h3>BIG SCREEN sound (Rich)</h3>
   <p>Press <b>GLO</b>. The FM-1 goes quiet and every note goes over USB to FM-1 Big Screen, whose <b>Rich</b> sound plays it with full-size instruments. In FM-1 Big Screen, set Sound to Rich (Auto).</p>
 
   <h3>Credits</h3>

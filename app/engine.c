@@ -922,7 +922,11 @@ PLAT_RAM_CODE void eng_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 void eng_init(void)
 {
     uint32_t i, off = 0, rl = 0;
+#if SMP_RES_LEN > 0
     res_base = plat_res(&rl);            /* the resource region's samples: this build's, or none */
+#else
+    rl = 0;                              /* BASIC: no resource region */
+#endif
     if (res_base && rl < SMP_RES_LEN)
         res_base = 0;
     for (i = 0; i <= SIN_N; i++)
@@ -975,3 +979,5 @@ void eng_sounding(uint32_t out[4])
 uint32_t eng_level(void) { return level_out; }
 uint32_t eng_voices(void) { return nvoices; }
 int eng_have_res(void) { return res_base != 0; }
+int eng_needs_res(void) { return SMP_RES_LEN > 0u; }           /* RICH: its other instruments are in the resource region */
+int eng_basic(void) { return SMP_EDITION[0] == 'B'; }           /* BASIC: the small download, every sound in the firmware */

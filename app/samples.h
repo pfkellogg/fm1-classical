@@ -2,6 +2,7 @@
  * BIG SCREEN CLASSICAL: the sampled instruments (app/samples.c, app/res.bin; tools/build_samples.py) */
 #pragma once
 #include <stdint.h>
+#define SMP_EDITION "RICH"
 #define SMP_RATE 22050
 #define SMP_NINST 12
 #define SMP_RES_LEN 260860u

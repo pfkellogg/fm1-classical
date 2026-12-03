@@ -83,10 +83,29 @@ package carries. fm1-base's installer writes it after the firmware; after an ins
 `python3 base/tools/fm1_resources.py app/build/big-screen-classical-res.bin`. Without it those six are silent and the
 screen says so.
 
+## Two editions: Basic and Rich
+
+| | BASIC | RICH |
+|---|---|---|
+| Download | 617 KB, one file | 1.1 MB: the firmware (879 KB) and its instruments (`-res.bin`, 255 KB) |
+| Recorded notes | 25: two or three per instrument, a third of a second each, 16 kHz | 71: four to eight per instrument, up to 1.5 s each, 22 kHz |
+| Sound | good for learning; the highest and lowest notes thinner (each recording stretches further) | every note close to a real recording |
+| GLO: BIG SCREEN sound | no: a flashing panel says it needs the Rich samples, and where to get them | yes |
+| Screen title | BIG SCREEN CLASSICAL BASIC | BIG SCREEN CLASSICAL |
+
+Everything else (21 instruments, tunings, rooms, tracking, pieces, LEARN) is the same. Both have the same identity,
+so either installs over the other as an update and keeps the saved settings. **Basic to Rich:** with Basic on the
+FM-1, open [Install RICH](https://aikellogg.com/classical/rich/install/) in Chrome or Edge and click Install: Basic
+updates itself (no M-Flasher, no download mode) and the page writes the instruments right after. Tested on a real FM-1
+2026-12-03: Rich 1.0 → Basic → Rich through the two pages, the harpsichord (from the instruments) playing after.
+
+Building both: `tools/make_editions.sh 1.1.0` (dist/basic, dist/rich, and each one's installer page in dist/site/).
+Basic's samples: `tools/build_samples.py --basic`.
+
 ## Installing
 
-Back up what your FM-1 has first. With M-Flasher (or fm1-base's installer page,
-which writes the resources by itself):
+Back up what your FM-1 has first. The easy way: [aikellogg.com/classical](https://aikellogg.com/classical/), Install BASIC
+or Install RICH, in Chrome or Edge (fm1-base's installer page: it writes Rich's instruments by itself). With M-Flasher:
 
     M-Flasher download-mode                       # (SLOOP and some others: hold OCT- and OCT+ for 5 seconds instead)
     M-Flasher backup ~/Documents/M-Flasher/backups
