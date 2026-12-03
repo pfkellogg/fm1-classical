@@ -78,7 +78,7 @@ screen says so.
 
 ## Installing
 
-Back up what your FM-1 has first. With [M-Flasher](https://github.com/pfkellogg) (or fm1-base's installer page,
+Back up what your FM-1 has first. With M-Flasher (or fm1-base's installer page,
 which writes the resources by itself):
 
     M-Flasher download-mode                       # (SLOOP and some others: hold OCT- and OCT+ for 5 seconds instead)
