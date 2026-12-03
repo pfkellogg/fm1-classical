@@ -9,6 +9,13 @@ wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Sc
 
 ![The Prelude in C playing on a harpsichord](docs/img/screen-playing.png)
 
+- **Video, step by step:** [youtu.be/n0A4yAGm9Ks](https://youtu.be/n0A4yAGm9Ks) (6:51, every control in turn)
+- **The printable guide (PDF, 4 pages, large print):** [aikellogg.com/classical/big-screen-classical-guide.pdf](https://aikellogg.com/classical/big-screen-classical-guide.pdf)
+  (source: `docs/guide/guide.html`, printed with Chrome)
+- **Download page:** [aikellogg.com/classical](https://aikellogg.com/classical/), or the
+  [v1.0.0 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.0.0)
+- **The Firmware Hub:** submitted 2026-12-03, waiting for review. Identity `FM-1_434`.
+
 ## The controls, and why each one is there
 
 | Control | What it does | Why |
