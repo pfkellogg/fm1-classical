@@ -84,7 +84,7 @@ typedef struct {
 static const part_t PRESET_PART[NPRESET][2] = {
     {PT(K_SMP, SI_PIANO, 0, 1.0f, 0.002f, 0.30f, 0.0f)},
     {PT(K_SMP, SI_HARPSICHORD, 0, 0.9f, 0.002f, 0.12f, 0.0f)},
-    {PT(K_ORGAN, 0, 0, 0.6f, 0.04f, 0.10f, 0.0f)},
+    {PT(K_SMP, SI_ORGAN, 0, 0.9f, 0.03f, 0.12f, 0.0f)},
     {PT(K_SMP, SI_STRINGS, 0, 1.0f, 0.09f, 0.40f, -0.1f)},
     {PT(K_SMP, SI_VIOLIN, 0, 1.0f, 0.05f, 0.25f, -0.3f)},
     {PT(K_SMP, SI_CELLO, 0, 1.0f, 0.06f, 0.30f, 0.3f)},
@@ -95,18 +95,18 @@ static const part_t PRESET_PART[NPRESET][2] = {
     {PT(K_SMP, SI_CHOIR, 0, 1.0f, 0.18f, 0.55f, 0.0f)},
     {PT(K_MODAL, MS_CELESTA, 1, 0.8f, 0.001f, 0.30f, 0.0f)},
     {PT(K_MODAL, MS_GLOCK, 1, 0.6f, 0.001f, 3.00f, 0.0f)},
-    {PT(K_MODAL, MS_BELLS, 0, 0.2f, 0.001f, 3.00f, 0.0f)},
+    {PT(K_SMP, SI_BELLS, 0, 0.8f, 0.001f, 2.50f, 0.0f)},
     {PT(K_MODAL, MS_TIMPANI, -1, 0.3f, 0.001f, 1.20f, 0.0f)},
     {PT(K_MODAL, MS_TINE, 1, 1.0f, 0.001f, 2.50f, 0.0f)},
     {PT(K_SMP, SI_STRINGS, 0, 0.9f, 0.09f, 0.40f, -0.3f), PT(K_SMP, SI_CELLO, -1, 0.7f, 0.07f, 0.40f, 0.35f)},
     {PT(K_SMP, SI_PIANO, 0, 1.0f, 0.002f, 0.30f, 0.0f), PT(K_SMP, SI_STRINGS, 0, 0.45f, 0.25f, 0.60f, -0.2f)},
-    {PT(K_SMP, SI_CHOIR, 0, 1.0f, 0.2f, 0.60f, 0.0f), PT(K_ORGAN, 0, -1, 0.3f, 0.06f, 0.15f, 0.0f)},
+    {PT(K_SMP, SI_CHOIR, 0, 1.0f, 0.2f, 0.60f, 0.0f), PT(K_SMP, SI_ORGAN, -1, 0.35f, 0.06f, 0.15f, 0.0f)},
     {PT(K_SMP, SI_FLUTE, 1, 0.9f, 0.05f, 0.20f, -0.25f), PT(K_SMP, SI_STRINGS, 0, 0.55f, 0.15f, 0.45f, 0.2f)},
     {PT(K_SMP, SI_STRINGS, 0, 0.9f, 0.08f, 0.40f, -0.3f), PT(K_SMP, SI_HORN, 0, 0.6f, 0.07f, 0.35f, 0.3f)},
 };
 static const part_t LAYER_PART[NLAY] = {
     {K_NONE, 0, 0, 0, 0, 0, 0}, PT(K_SMP, SI_STRINGS, 0, 0.45f, 0.25f, 0.60f, -0.25f),
-    PT(K_SMP, SI_CHOIR, 0, 0.45f, 0.25f, 0.60f, 0.0f), PT(K_ORGAN, 0, 0, 0.25f, 0.06f, 0.15f, 0.0f),
+    PT(K_SMP, SI_CHOIR, 0, 0.45f, 0.25f, 0.60f, 0.0f), PT(K_SMP, SI_ORGAN, 0, 0.3f, 0.06f, 0.15f, 0.0f),
     PT(K_SMP, SI_FLUTE, 1, 0.45f, 0.05f, 0.20f, -0.2f)};
 static const part_t SPLIT_PART[NSPL] = {
     {K_NONE, 0, 0, 0, 0, 0, 0}, PT(K_SMP, SI_CELLO, -1, 1.0f, 0.06f, 0.35f, 0.35f),
@@ -170,6 +170,7 @@ typedef struct {
     float y1[4], y2[4], mc[4], mr2[4];
 } voice_t;
 static voice_t vo[ENG_NV];
+static const uint8_t *res_base;          /* the resource region's samples (plat_res); 0: not installed */
 
 static eng_conf_t conf_q, conf;
 static volatile uint32_t conf_n, conf_seen;
@@ -267,6 +268,10 @@ static PLAT_RAM_CODE void voice_start(const part_t *p, uint32_t src, int32_t not
     bright = fm_exp2f(((float)conf.tone - 10.0f) * 0.12f);
     cut = (900.0f + 14000.0f * fv * fv) * bright;
     v->lpk = 1.0f - fm_expf(-6.2831853f * fm_clampf(cut, 300.0f, 19000.0f) * (1.0f / SR));
+    if (p->kind == K_SMP && SMP_ZONES[SMP_INST[p->inst].first].bank && !res_base) {
+        v->on = 0;                       /* (its sounds are in the resource region, not installed: silent) */
+        return;
+    }
     if (p->kind == K_SMP) {
         const smp_inst_t *in = &SMP_INST[p->inst];
         uint32_t z, best = in->first;
@@ -297,6 +302,8 @@ static PLAT_RAM_CODE void voice_start(const part_t *p, uint32_t src, int32_t not
                 t60 = 9.0f * fm_exp2f(-((float)n - 36.0f) * (1.0f / 24.0f));
             else if (p->inst == SI_HARP)
                 t60 = 11.0f * fm_exp2f(-((float)n - 36.0f) * (1.0f / 22.0f));
+            else if (p->inst == SI_BELLS)
+                t60 = 9.0f * fm_exp2f(-((float)n - 60.0f) * (1.0f / 30.0f));
             else
                 t60 = 1.1f;
             v->dec_k = decay_k(fm_clampf(t60, 0.6f, 22.0f));
@@ -434,7 +441,7 @@ static PLAT_RAM_CODE int voice_run(voice_t *v, float *bl, float *br, uint32_t n,
         v->step = v->base_step;
     if (v->kind == K_SMP) {
         const smp_zone_t *z = v->z;
-        const uint8_t *d = SMP_DATA + z->off;
+        const uint8_t *d = (z->bank ? res_base : SMP_DATA) + z->off;
         float pos = v->pos, step = v->step, a = v->sa, b = v->sb;
         int32_t bi = v->bi, di = v->di, pred = v->pred, idx = v->idx;
         int32_t ls = (int32_t)z->ls, le = (int32_t)z->le, span = le + 1 - ls;
@@ -914,7 +921,10 @@ PLAT_RAM_CODE void eng_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 /* ---------------------------------------------------------------- the rest --- */
 void eng_init(void)
 {
-    uint32_t i, off = 0;
+    uint32_t i, off = 0, rl = 0;
+    res_base = plat_res(&rl);            /* the resource region's samples: this build's, or none */
+    if (res_base && rl < SMP_RES_LEN)
+        res_base = 0;
     for (i = 0; i <= SIN_N; i++)
         SIN_T[i] = fm_sinf(6.2831853f * (float)i / (float)SIN_N);
     {                                    /* the organ: principal 8', octave 4', twelfth, fifteenth 2', a mixture */
@@ -964,3 +974,4 @@ void eng_sounding(uint32_t out[4])
 }
 uint32_t eng_level(void) { return level_out; }
 uint32_t eng_voices(void) { return nvoices; }
+int eng_have_res(void) { return res_base != 0; }

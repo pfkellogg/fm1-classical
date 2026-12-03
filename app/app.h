@@ -15,6 +15,20 @@ void app_redraw(void);
 
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_NOBJ };
 #define APP_STORE_MAP {0xFC000u, 0xDC000u}
+
+/* the resource region: the harpsichord, harp, organ, bells, pizzicato and choir (app/res.bin, tools/build_samples.py),
+ * 0x97000 .. 0xDBFFF; the package carries it, the update loader (or tools/fm1_resources.py) writes it */
+#define APP_RES_BASE 0x97000u
+#define APP_RES_SECTORS 69u
+/* backup and restore (needed by the resource region's transfer): the settings */
+#define APP_BACKUP_OBJS {OBJ_SETTINGS}
+#define APP_BACKUP_MAGIC 0x434C5342u     /* "CLSB" */
+#define APP_BACKUP_VERSION 1u
+#define APP_BACKUP_WHAT "replaces your saved settings"
+int app_backup_playing(void);
+void app_backup_flush(void);
+void app_backup_hold(int on);
+void app_backup_restored(void);
 #define APP_FILE_OBJS {{OBJ_SETTINGS, PLAT_FK_SETTINGS, PLAT_FF_READ | PLAT_FF_WRITE, "settings"}}
 int app_file_busy(void);
 void app_file_changed(uint32_t obj);

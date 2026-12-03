@@ -1,0 +1,39 @@
+wait 700
+key 7 down 70
+wait 200
+key 7 up
+key 11 down 90
+wait 200
+key 11 up
+key 14 down 110
+key 18 down 110
+wait 500
+shot s_free.png
+key 14 up
+key 18 up
+wait 300
+turn SELECT 2
+wait 300
+tap PLAY
+wait 3500
+shot s_play.png
+tap PLAY
+wait 300
+tap REC
+wait 400
+shot s_learn.png
+tap REC
+wait 200
+tap GLO
+wait 300
+tap FX
+tap FX
+tap ENV
+wait 1700
+shot s_big.png
+tap GLO
+wait 200
+turn PRESET 2
+turn ALGO 1
+wait 1700
+shot s_inst.png

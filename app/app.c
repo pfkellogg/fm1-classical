@@ -778,6 +778,8 @@ void app_ui_init(void)
 {
     lcd_fill(0, 0, 240, 240, C_NIGHT);
     ui.redraw = R_ALL;
+    if (!eng_have_res())
+        app_say("SOME SOUNDS MISSING", "INSTALL THE RESOURCES");
     ui.seen_pos = -2;
 }
 
@@ -843,6 +845,15 @@ void app_frame(void)
 }
 
 int app_file_busy(void) { return mode != M_FREE; }
+int app_backup_playing(void) { return mode != M_FREE; }
+void app_backup_flush(void) {}
+void app_backup_hold(int on) { (void)on; }
+void app_backup_restored(void)
+{
+    settings_load();
+    eng_set(&set.c);
+    ui.redraw = R_ALL;
+}
 void app_file_changed(uint32_t obj)
 {
     if (obj == OBJ_SETTINGS) {

@@ -1,0 +1,99 @@
+# BIG SCREEN CLASSICAL
+
+**The best classical sounds we could fit in an M-VAVE FM-1, and a way to play them that a pianist, a harpsichordist
+or a student would recognise.** Real recorded instruments (a Yamaha grand, a Flemish harpsichord, a pipe organ, string
+sections, a solo violin, a cello section, a concert harp, a flute, a French horn, a choir, tubular bells), seven
+historical tunings, concert pitch from Baroque 415 to Venetian 466, rooms from a dry studio to a cathedral, and our
+Double tracking grown into Triple and Quadruple, so one violin becomes a section. Eight classics play by themselves or
+wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Screen.
+
+![The Prelude in C playing on a harpsichord](docs/img/screen-playing.png)
+
+## The controls, and why each one is there
+
+| Control | What it does | Why |
+|---|---|---|
+| **Keys** | Play. A soft touch is pianissimo, a hard one fortissimo (the screen shows PP to FF). | The FM-1's keys sense velocity; a harder note is louder *and* brighter, as on a real instrument. |
+| **OCT- / OCT+** | The octave, three each way. | The FM-1 has 27 keys; Bach needs more. |
+| **PRESETS** | The instrument: 21 of them (below). | |
+| **ALGORITHM** | The tuning: EQUAL, WERCKMEISTER III (Bach's day, 1691), KIRNBERGER III (1779), VALLOTTI (1750s), MEANTONE (Renaissance: pure thirds), PYTHAGOREAN (medieval: pure fifths), JUST (pure chords in C). | Bach did not play in equal temperament. In Werckmeister C major is sweet and F sharp major restless, and that difference is part of the music. You can hear it here. |
+| **SELECT** | The piece: Ode to Joy, Für Elise, the Prelude in C, Canon in D, Eine kleine Nachtmusik, the Minuet in G, Brahms' Lullaby, Mozart's Twinkle theme. Each brings its own instrument and tempo. | |
+| **PLAY** | The FM-1 plays the piece, both hands, on the staff with a playhead. | Hear how it goes before you learn it. |
+| **REC** | LEARN: the keys light the next notes of the melody in green; when you play them, the left hand plays its part and the piece waits for your next notes. At the end: BRAVO and how many you got right. | You learn at your own speed, with the accompaniment around you. |
+| **KNOB 1** | How much of the room you hear. | |
+| **KNOB 2** | The room: DRY, STUDIO, CHAMBER, CONCERT HALL, CHURCH, CATHEDRAL, each with its own size, decay (up to 6.5 s), early delay and darkness, as on Erik37. | A harpsichord belongs in a chamber, an organ in a church. |
+| **KNOB 3** | Tone, dark to bright. | |
+| **KNOB 4** | Tempo, named as a musician would: LARGO, ADAGIO, ANDANTE, MODERATO, ALLEGRO, PRESTO. | |
+| **FX** | Tracking: SOLO, DOUBLE, TRIPLE, QUADRUPLE. | Abbey Road's ADT (FM-1 Big Screen's Double) with one, two or three copies, each a few milliseconds late and wandering on its own, spread across the stage. A section is many players, never exactly together: this is what makes one player sound like many. |
+| **ENV** | The sustain pedal (lit while it is down). A MIDI pedal (CC 64) works too. | |
+| **LFO** | Vibrato on the bowed, sung and blown instruments, starting a moment into the note as a player's does. | |
+| **EDIT** | A layer under every note: strings, choir, organ or a flute an octave up. | |
+| **SEL** | The split: a bass below middle C (cello, pizzicato, harp or timpani) while you play the tune above. | |
+| **ARP** | ALBERTI (the classical low-high-middle-high bass), ARPEGGIO, or HARP (sweeping up and down). Hold a chord. | The Alberti bass is half of Mozart. |
+| **GLO** | The SOUND: the FM-1's own, or BIG SCREEN (below). Held a second: concert pitch, A = 440, 442, 443, 432, 430, 415 (Baroque), 466. | |
+| **SEQ** | The metronome, a wood block on each beat, higher on the first of four. | |
+| **HOME** | The controls, on two pages. | |
+| **SAVE** | Keeps all of this. | |
+| **MIDI in** | Notes play, CC 64 is the sustain pedal, a program change picks the instrument. | |
+
+## BIG SCREEN sound: no limits
+
+The FM-1's flash holds about 650 KB of sound: about a second of each instrument's notes, looped. **GLO** switches the
+sound to **BIG SCREEN**: the FM-1's own engine goes quiet and every note (yours, the pieces', the arpeggios', LEARN's
+left hand) goes over USB to FM-1 Big Screen on the computer, tablet or TV, with the instrument's name, and its
+**Rich** sound plays it with its full-size instruments (GeneralUser GS, 32 MB). The sustain pedal is the firmware's: a
+note let go while the pedal is down goes off when the pedal comes up. In FM-1 Big Screen, set **Sound** to **Rich**
+(Auto). The tuning, rooms and tracking are the FM-1's own sound's; in BIG SCREEN the computer's instrument plays in
+equal temperament with its own reverb.
+
+## The instruments
+
+| Instrument | Made of | Where |
+|---|---|---|
+| GRAND PIANO | The Salamander Grand Piano (a Yamaha C5, Alexander Holm, CC-BY 3.0): 8 notes, 1.5 s each | code |
+| HARPSICHORD | VCSL's Flemish harpsichord: 6 notes | resources |
+| PIPE ORGAN | VCSL's pipe organ (Simon Dalzell, Ivy Audio): 6 notes | resources |
+| STRINGS | VSCO 2's cello and violin sections, with vibrato: 7 notes | code |
+| SOLO VIOLIN | VSCO 2's solo violin, with vibrato: 6 notes | code |
+| CELLO | VSCO 2's cello section: 6 notes | code |
+| PIZZICATO | VSCO 2's violin section, plucked: 5 notes | resources |
+| HARP | VSCO 2's concert harp: 7 notes | resources |
+| FLUTE | VSCO 2's flute, with vibrato: 5 notes | code |
+| FRENCH HORN | VSCO 2's F horn: 5 notes | code |
+| CHOIR | Rendered from GeneralUser GS (S. Christian Collins): 6 notes | resources |
+| TUBULAR BELLS | VCSL's tubular bells: 4 notes | resources |
+| CELESTA, GLOCKENSPIEL, TIMPANI, MUSIC BOX | Synthesised: four tuned resonators each, struck | (none) |
+| STRING ORCHESTRA, PIANO & STRINGS, CATHEDRAL CHOIR, PASTORALE, TUTTI | Two of the above together | |
+
+VSCO 2 Community Edition and VCSL are Versilian Studios' libraries, released CC0. Every note's pitch was measured
+from the recording (the libraries number their octaves differently) and its tuning corrected to the cent, and each
+note is looped where its wave lines up, with a crossfade. In tune: every instrument within a few cents of A = 440
+(measured in the simulator, tools in `tools/`).
+
+**The resource region.** The code area holds the piano, strings, violin, cello, flute and horn; the harpsichord,
+harp, organ, bells, pizzicato and choir live in the FM-1's resource region (0x97000..0xDBFFF), which the firmware
+package carries. fm1-base's installer writes it after the firmware; after an install with M-Flasher, write it with
+`python3 base/tools/fm1_resources.py app/build/big-screen-classical-res.bin`. Without it those six are silent and the
+screen says so.
+
+## How much of the FM-1 it uses
+
+Measured in Joakim Eriksson's [FM-1 emulator](https://joakimeriksson.github.io/fm1-emu) at the chip's real cycle
+counts (`tools/cpu.py`): 20 voices (the layered PIANO & STRINGS, ten keys held, in the concert hall) use 67% of the
+processor, with no breakups. The audio path runs from RAM.
+
+## Building
+
+    python3 tools/render_gs.py          # the choir, from GeneralUser GS (fluidsynth)
+    python3 tools/build_samples.py      # app/samples.c and app/res.bin (needs VSCO-2-CE and VCSL in samples/src)
+    python3 tools/make_pieces.py        # app/pieces.h
+    python3 base/tools/build.py app     # app/build/big-screen-classical.fwsc (with its resources)
+    python3 base/tools/build.py app --host && app/build/host/big-screen-classical_host app/tests/tour.txt OUT
+
+## Credits
+
+Built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal (MPL-2.0). Piano: the Salamander
+Grand Piano by Alexander Holm (CC-BY 3.0). Strings, harp, flute, horn: VSCO 2 Community Edition; harpsichord, organ,
+bells: VCSL; both by Versilian Studios (CC0), the organ sampled by Simon Dalzell of Ivy Audio. Choir: GeneralUser GS by
+S. Christian Collins. The pieces are all in the public domain. Double tracking after Abbey Road's ADT (1966). Made by
+Patrick Kellogg ([aikellogg.com](https://aikellogg.com)). MIT licence.

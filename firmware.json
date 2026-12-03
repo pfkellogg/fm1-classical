@@ -13,7 +13,7 @@
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],
-    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "screen-mirror", "companion"]
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "screen-mirror", "backup", "resources", "companion"]
   },
-  "credits": "BIG SCREEN CLASSICAL is built on fm1-base by Charles Vestal (MPL-2.0). Piano: the Salamander Grand Piano by Alexander Holm (CC-BY 3.0). Other instruments rendered from GeneralUser GS by S. Christian Collins."
+  "credits": "BIG SCREEN CLASSICAL is built on fm1-base by Charles Vestal (MPL-2.0). Piano: the Salamander Grand Piano by Alexander Holm (CC-BY 3.0). Strings, violin, cello, pizzicato, harp, flute and horn: VSCO 2 Community Edition (Versilian Studios, CC0). Harpsichord, pipe organ (Simon Dalzell, Ivy Audio) and tubular bells: VCSL (Versilian Studios, CC0). Choir rendered from GeneralUser GS by S. Christian Collins."
 }

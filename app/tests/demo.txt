@@ -1,0 +1,69 @@
+wait 700
+wav demo.wav
+tap PLAY
+wait 11000
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 9500
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 12000
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 13000
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 7500
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 9500
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 12000
+tap PLAY
+wait 1200
+turn SELECT 1
+wait 300
+tap PLAY
+wait 9000
+tap PLAY
+wait 1200
+turn PRESET -100
+wait 50
+turn PRESET 3
+wait 100
+tap FX
+tap FX
+tap FX
+turn K2 2
+turn K1 4
+wait 200
+key 0 down 70
+key 7 down 80
+key 11 down 85
+key 14 down 90
+wait 3500
+key 0 up
+key 7 up
+key 11 up
+key 14 up
+wait 3500
+wavstop
