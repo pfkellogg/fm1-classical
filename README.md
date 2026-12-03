@@ -13,14 +13,18 @@ wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Sc
 - **The printable guide (PDF, 4 pages, large print):** [aikellogg.com/classical/big-screen-classical-guide.pdf](https://aikellogg.com/classical/big-screen-classical-guide.pdf)
   (source: `docs/guide/guide.html`, printed with Chrome)
 - **Download page:** [aikellogg.com/classical](https://aikellogg.com/classical/), or the
-  [v1.0.0 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.0.0)
+  [v1.1.2 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.1.2)
+- **New in 1.1.2:** FM-1 Big Screen's spyglass shows the instrument's name in both sounds (it was only sent in
+  BIG SCREEN, and then every frame instead of every 3 seconds); the top row of keys (C#5 to G5 at octave 0) plays at
+  the touch of your recent notes, since it has no velocity converter and read the keys as soft and dark; STRINGS uses
+  the violin section from G3 up (the cello section's top notes, G4 and higher, sounded muffled).
 - **The Firmware Hub:** submitted 2026-12-03, waiting for review. Identity `FM-1_434`.
 
 ## The controls, and why each one is there
 
 | Control | What it does | Why |
 |---|---|---|
-| **Keys** | Play. A soft touch is pianissimo, a hard one fortissimo (the screen shows PP to FF). | The FM-1's keys sense velocity; a harder note is louder *and* brighter, as on a real instrument. |
+| **Keys** | Play. A soft touch is pianissimo, a hard one fortissimo (the screen shows PP to FF). | The FM-1's keys sense velocity; a harder note is louder *and* brighter, as on a real instrument. The top seven keys (C#5 to G5 at octave 0) are on a row with no converter: they play at the touch of your recent notes on the others. |
 | **OCT- / OCT+** | The octave, three each way. | The FM-1 has 27 keys; Bach needs more. |
 | **PRESETS** | The instrument: 21 of them (below). | |
 | **ALGORITHM** | The tuning: EQUAL, WERCKMEISTER III (Bach's day, 1691), KIRNBERGER III (1779), VALLOTTI (1750s), MEANTONE (Renaissance: pure thirds), PYTHAGOREAN (medieval: pure fifths), JUST (pure chords in C). | Bach did not play in equal temperament. In Werckmeister C major is sweet and F sharp major restless, and that difference is part of the music. You can hear it here. |
@@ -51,7 +55,8 @@ left hand) goes over USB to FM-1 Big Screen on the computer, tablet or TV, with 
 **Rich** sound plays it with its full-size instruments (GeneralUser GS, 32 MB). The sustain pedal is the firmware's: a
 note let go while the pedal is down goes off when the pedal comes up. In FM-1 Big Screen, set **Sound** to **Rich**
 (Auto). The tuning, rooms and tracking are the FM-1's own sound's; in BIG SCREEN the computer's instrument plays in
-equal temperament with its own reverb.
+equal temperament with its own reverb. In both sounds the firmware tells FM-1 Big Screen the instrument's name
+(when it changes, and every 3 seconds), so the spyglass shows what you are playing.
 
 ## The instruments
 
@@ -60,7 +65,7 @@ equal temperament with its own reverb.
 | GRAND PIANO | The Salamander Grand Piano (a Yamaha C5, Alexander Holm, CC-BY 3.0): 8 notes, 1.5 s each | code |
 | HARPSICHORD | VCSL's Flemish harpsichord: 6 notes | resources |
 | PIPE ORGAN | VCSL's pipe organ (Simon Dalzell, Ivy Audio): 6 notes | resources |
-| STRINGS | VSCO 2's cello and violin sections, with vibrato: 7 notes | code |
+| STRINGS | VSCO 2's cello section below G3, its violin section from G3 up, with vibrato: 7 notes | code |
 | SOLO VIOLIN | VSCO 2's solo violin, with vibrato: 6 notes | code |
 | CELLO | VSCO 2's cello section: 6 notes | code |
 | PIZZICATO | VSCO 2's violin section, plucked: 5 notes | resources |
@@ -99,7 +104,7 @@ FM-1, open [Install RICH](https://aikellogg.com/classical/rich/install/) in Chro
 updates itself (no M-Flasher, no download mode) and the page writes the instruments right after. Tested on a real FM-1
 2026-12-03: Rich 1.0 → Basic → Rich through the two pages, the harpsichord (from the instruments) playing after.
 
-Building both: `tools/make_editions.sh 1.1.0` (dist/basic, dist/rich, and each one's installer page in dist/site/).
+Building both: `tools/make_editions.sh 1.1.2` (dist/basic, dist/rich, and each one's installer page in dist/site/).
 Basic's samples: `tools/build_samples.py --basic`.
 
 ## Installing
