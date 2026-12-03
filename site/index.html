@@ -37,6 +37,7 @@ h1{font:700 clamp(42px,6.5vw,80px)/1 "Cormorant Garamond",Georgia,serif;margin:0
 .kb{position:relative;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;height:clamp(110px,13vw,150px)}
 .key{background:linear-gradient(#fbf6ea,#e6dfcf);border:0;border-radius:0 0 6px 6px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;font:600 10px Inter,sans-serif;color:#7a6e60}
 .key.on{background:var(--gold)}
+.key,.blk{touch-action:none;user-select:none;-webkit-user-select:none}
 .blk{position:absolute;top:0;width:calc(100%/16*.62);height:58%;background:linear-gradient(#2c2c33,#0d0d10);border:0;border-radius:0 0 4px 4px;cursor:pointer}
 .blk.on{background:var(--gold)}
 .cap{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px;position:sticky;top:16px}
@@ -123,30 +124,102 @@ td:first-child{font-weight:700;color:var(--gold);white-space:nowrap;width:1%}
 
 <script>
 {
-const KNOBS=[["SELECT","The piece (8)","Ode to Joy, Für Elise, the Prelude in C, Canon in D, Eine kleine Nachtmusik, the Minuet in G, Brahms' Lullaby, Mozart's Twinkle theme. Each brings its own instrument and tempo."],["ALGORITHM","The tuning (7)","Equal, Werckmeister III, Kirnberger III, Vallotti, meantone, Pythagorean, just. The music of each age in the tuning it was written for."],["PRESETS","The instrument (21)","From the grand piano to a string orchestra, a cathedral choir with organ, a pastorale of flute and strings."],["MASTER","Volume",""],["KNOB 1","How much of the room",""],["KNOB 2","The room","Dry, studio, chamber, concert hall, church, cathedral: each its own size, decay up to 6.5 s, early delay and darkness, as on Erik37."],["KNOB 3","Tone: dark to bright",""],["KNOB 4","Tempo","Named as a musician would: largo, adagio, andante, moderato, allegro, presto."]];
-const BTNS=[["OCT-","Octave down","Three octaves each way: Bach needs more than 27 keys."],["OCT+","Octave up",""],["HOME","The controls","Every control on two pages."],["EDIT","Layer","A second sound under every note: strings, choir, organ, or a flute an octave up."],["SEL","Split","A bass below middle C (cello, pizzicato, harp or timpani) while you play the tune above."],["ENV","Sustain pedal","Lit while it is down. A MIDI pedal works too."],["LFO","Vibrato","On the bowed, sung and blown instruments, starting a moment into the note as a player's does."],["FX","Tracking","Solo, double, triple, quadruple: Abbey Road's ADT with up to three copies, each a few milliseconds late and wandering on its own, spread across the stage. A section is many players, never exactly together: this is what makes one sound like many."],["GLO","Sound","The FM-1's own, or BIG SCREEN: every note to FM-1 Big Screen's full-size instruments. Held a second: concert pitch, 440 to Baroque 415 or Venetian 466."],["ARP","Arpeggio","Alberti (the classical low-high-middle-high bass, half of Mozart), arpeggio, or harp. Hold a chord."],["SEQ","Metronome","A wood block on each beat, higher on the first of four."],["SAVE","Save","Keeps all of this."],["REC","Learn","The keys light the next notes in green; play them and the left hand answers, then the piece waits for you. BRAVO at the end, with how many you got right."],["PLAY","Play","The FM-1 plays the piece, both hands, on the staff with a playhead."]];
+/* ---------------------------------------------------------------- the panel's words */
+const KNOBS=[["SELECT","The piece (8)","Ode to Joy, Für Elise, the Prelude in C, Canon in D, Eine kleine Nachtmusik, the Minuet in G, Brahms' Lullaby, Mozart's Twinkle theme. Each brings its own instrument and tempo."],["ALGORITHM","The tuning (7)","Equal, Werckmeister III, Kirnberger III, Vallotti, meantone, Pythagorean, just. The music of each age in the tuning it was written for."],["PRESETS","The instrument (21)","Click it here to change the instrument the keys play (shift-click: back)."],["MASTER","Volume",""],["KNOB 1","How much of the room",""],["KNOB 2","The room","Click it here: dry, studio, chamber, concert hall, church, cathedral."],["KNOB 3","Tone: dark to bright",""],["KNOB 4","Tempo","Largo, adagio, andante, moderato, allegro, presto."]];
+const BTNS=[["OCT-","Octave down","Works here: the keys go down an octave (or press Z)."],["OCT+","Octave up","Works here: up an octave (or press X)."],["HOME","The controls","Every control on two pages."],["EDIT","Layer","A second sound under every note: strings, choir, organ, or a flute an octave up."],["SEL","Split","A bass below middle C (cello, pizzicato, harp or timpani) while you play the tune above."],["ENV","Sustain pedal","Works here: lit while it is down. Notes ring on until you lift it."],["LFO","Vibrato","On the bowed, sung and blown instruments, starting a moment into the note as a player's does."],["FX","Tracking","Works here: solo, double, triple, quadruple. Up to three copies, each a few milliseconds late and wandering on its own, spread across the stage: one player becomes a section."],["GLO","Sound","The FM-1's own, or BIG SCREEN: every note to FM-1 Big Screen's full-size instruments. Held a second: concert pitch, 440 to Baroque 415."],["ARP","Arpeggio","Alberti (the classical low-high-middle-high bass), arpeggio, or harp. Hold a chord."],["SEQ","Metronome","A wood block on each beat, higher on the first of four."],["SAVE","Save","Keeps all of this."],["REC","Learn","The keys light the next notes in green; play them and the left hand answers, then the piece waits for you."],["PLAY","Play","The FM-1 plays the piece, both hands, on the staff with a playhead."]];
 const TUN=[["Equal","Today's piano: every key alike."],["Werckmeister III","Bach's day, 1691: near keys sweet, far keys restless."],["Kirnberger III","Bach's pupil, 1779: pure C major thirds."],["Vallotti","Italy, the 1750s: gentle and even."],["Meantone","The Renaissance: pure thirds, and a wolf in the far keys."],["Pythagorean","The Middle Ages: pure fifths, bright thirds."],["Just (C)","Pure chords in C, out of tune elsewhere."]];
 const INS=[["Grand piano","Salamander Grand (Yamaha C5)"],["Harpsichord","VCSL Flemish harpsichord"],["Pipe organ","VCSL pipe organ"],["Strings","VSCO 2 cello and violin sections"],["Solo violin","VSCO 2 solo violin"],["Cello","VSCO 2 cello section"],["Pizzicato","VSCO 2 violins, plucked"],["Harp","VSCO 2 concert harp"],["Flute","VSCO 2 flute"],["French horn","VSCO 2 F horn"],["Choir","GeneralUser GS"],["Tubular bells","VCSL tubular bells"],["Celesta, glockenspiel, timpani, music box","Synthesised: struck resonators"],["String orchestra, piano & strings, cathedral choir, pastorale, tutti","Two together"]];
+/* ------------------------------------------------- the instruments, as the firmware has them (engine.c) */
+const S=(inst,oct=0,g=1,att=0.003,rel=0.3,pan=0)=>({k:'s',inst,oct,g,att,rel,pan}), M=(set,oct=0,g=1,rel=0.3)=>({k:'m',set,oct,g,rel});
+const PRE=[["GRAND PIANO",[S('PIANO')]],["HARPSICHORD",[S('HARPSICHORD',0,.9,.002,.12)]],["PIPE ORGAN",[S('ORGAN',0,.9,.03,.12)]],["STRINGS",[S('STRINGS',0,1,.09,.4,-.1)]],["SOLO VIOLIN",[S('VIOLIN',0,1,.05,.25,-.3)]],["CELLO",[S('CELLO',0,1,.06,.3,.3)]],["PIZZICATO",[S('PIZZICATO',0,1,.001,.2)]],["HARP",[S('HARP',0,1,.001,4,-.2)]],["FLUTE",[S('FLUTE',0,1,.04,.18,-.15)]],["FRENCH HORN",[S('HORN',0,1,.06,.3,.25)]],["CHOIR",[S('CHOIR',0,1,.18,.55)]],["CELESTA",[M(0,1,.8,.3)]],["GLOCKENSPIEL",[M(1,1,.6,3)]],["TUBULAR BELLS",[S('BELLS',0,.8,.001,2.5)]],["TIMPANI",[M(3,-1,.6,1.2)]],["MUSIC BOX",[M(4,1,1,2.5)]],["STRING ORCHESTRA",[S('STRINGS',0,.9,.09,.4,-.3),S('CELLO',-1,.7,.07,.4,.35)]],["PIANO & STRINGS",[S('PIANO'),S('STRINGS',0,.45,.25,.6,-.2)]],["CATHEDRAL CHOIR",[S('CHOIR',0,1,.2,.6),S('ORGAN',-1,.35,.06,.15)]],["PASTORALE",[S('FLUTE',1,.9,.05,.2,-.25),S('STRINGS',0,.55,.15,.45,.2)]],["TUTTI",[S('STRINGS',0,.9,.08,.4,-.3),S('HORN',0,.6,.07,.35,.3)]]];
+const MS=[[[1,3.99,9.8,2],[1,.22,.07,.1],[1,.35,.15,.6],1.8],[[1,2.76,5.4,8.93],[1,.45,.25,.1],[1,.7,.45,.3],2.8],[[.5,1,1.19,2],[.45,1,.5,.35],[1.6,1,.7,.5],6],[[1,1.5,1.99,2.44],[1,.55,.4,.25],[1,.7,.55,.4],2.2],[[1,5.93,11.6,17.3],[1,.2,.08,.04],[1,.3,.15,.1],2.4]];
+const ROOMS=[["DRY",0,0],["STUDIO",.7,.25],["CHAMBER",1.3,.3],["CONCERT HALL",2.3,.35],["CHURCH",3.8,.4],["CATHEDRAL",6.5,.45]];
+const TRACK=["SOLO","DOUBLE","TRIPLE","QUADRUPLE"];
+let preset=0,room=3,track=0,oct=0,pedal=false;
+/* ----------------------------------------------------------------------- the sound */
+let ac=null,bank=null,master,dry,wet,conv,adtIn,copies=[];
+async function boot(){
+  if(ac)return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);
+  dry=ac.createGain();dry.connect(master);
+  conv=ac.createConvolver();wet=ac.createGain();conv.connect(wet);wet.connect(master);
+  adtIn=ac.createGain();adtIn.connect(dry);adtIn.connect(conv);
+  /* the tracking: three delayed copies, each wandering on its own (Abbey Road's ADT), spread across the stage */
+  [[.025,.6,.45],[.019,-.7,.37],[.033,.75,.53]].forEach(([d,p,r])=>{
+    const dl=ac.createDelay(.1);dl.delayTime.value=d;const lfo=ac.createOscillator();lfo.frequency.value=r;const lg=ac.createGain();lg.gain.value=.0025;lfo.connect(lg);lg.connect(dl.delayTime);lfo.start();
+    const g=ac.createGain();g.gain.value=0;const pn=ac.createStereoPanner();pn.pan.value=p;adtIn.connect(dl);dl.connect(g);g.connect(pn);pn.connect(dry);pn.connect(conv);copies.push(g)});
+  setRoom(room);setTrack(track);
+  try{
+    const [j,b]=await Promise.all([fetch('zones.json').then(r=>r.json()),fetch('zones.wav').then(r=>r.arrayBuffer())]);
+    const dv=new DataView(b);let o=12;while(o<b.byteLength-8&&String.fromCharCode(dv.getUint8(o),dv.getUint8(o+1),dv.getUint8(o+2),dv.getUint8(o+3))!=='data')o+=8+dv.getUint32(o+4,true);const pcm=new Int16Array(b,o+8,(b.byteLength-o-8)>>1);bank={};
+    for(const [n,v] of Object.entries(j.inst)){bank[n]={sustain:v.sustain,zones:v.zones.map(z=>{const buf=ac.createBuffer(1,z.n,j.rate),c=buf.getChannelData(0);for(let i=0;i<z.n;i++)c[i]=pcm[z.at+i]/32768;return {...z,buf}})}}
+    state();
+  }catch(e){cap.querySelector('.state').textContent='The sounds could not load.'}
+}
+function setRoom(r){room=r;if(!ac)return;const [,rt,w]=ROOMS[r];wet.gain.value=w;if(!rt){wet.gain.value=0;return}
+  const n=Math.floor(ac.sampleRate*rt),ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++){const t=i/ac.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-6.9*t/rt)*(t<.02?t/.02:1)}}conv.buffer=ir}
+function setTrack(t){track=t;copies.forEach((g,i)=>g.gain.value=i<t?.72:0);if(ac)dry.gain.value=1/Math.sqrt(1+t*.52)}
+const live=new Map();      /* key -> its voices */
+function t60(inst,n){return inst==='PIANO'?16*2**(-(n-36)/17):inst==='HARPSICHORD'?9*2**(-(n-36)/24):inst==='HARP'?11*2**(-(n-36)/22):inst==='BELLS'?9*2**(-(n-60)/30):1.1}
+function voice(p,note,vel){
+  const n=note+12*p.oct,now=ac.currentTime,v=(.12+.88*vel*vel)*p.g,out=ac.createGain(),pan=ac.createStereoPanner();
+  pan.pan.value=Math.max(-.95,Math.min(.95,(p.pan||0)+(n-60)*.4/30));out.connect(pan);pan.connect(adtIn);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900+14000*vel*vel;lp.connect(out);
+  const nodes=[];
+  if(p.k==='s'){const ins=bank&&bank[p.inst];if(!ins)return null;
+    const z=ins.zones.reduce((a,b)=>Math.abs(b.root-n)<Math.abs(a.root-n)?b:a);
+    const src=ac.createBufferSource();src.buffer=z.buf;src.loop=true;src.loopStart=z.ls/22050;src.loopEnd=(z.le+1)/22050;
+    src.playbackRate.value=2**((n-z.root-z.cents/100)/12);src.connect(lp);src.start();nodes.push(src);
+    out.gain.setValueAtTime(0,now);out.gain.linearRampToValueAtTime(v,now+p.att);
+    if(!ins.sustain)out.gain.setTargetAtTime(0,now+p.att,Math.min(22,t60(p.inst,n))/6.9);
+    return {out,nodes,rel:p.rel,decays:!ins.sustain}}
+  const [F,A,T,ring]=MS[p.set],hz=440*2**((n-69)/12),r=ring*2**(-(n-60)/24);
+  F.forEach((f,i)=>{if(hz*f>18000)return;const o=ac.createOscillator();o.frequency.value=hz*f;const g=ac.createGain();g.gain.setValueAtTime(A[i]*.5,now);g.gain.setTargetAtTime(0,now,r*T[i]/6.9);o.connect(g);g.connect(lp);o.start();o.stop(now+r*T[i]*1.2+.1);nodes.push(o)});
+  out.gain.value=v;return {out,nodes,rel:p.rel,decays:true}}
+function release(vs){const now=ac.currentTime;vs.forEach(x=>{if(!x)return;x.out.gain.cancelScheduledValues(now);x.out.gain.setValueAtTime(x.out.gain.value,now);x.out.gain.setTargetAtTime(0,now,x.rel/5);x.nodes.forEach(s=>{try{s.stop(now+x.rel*1.5+.1)}catch(e){}})})}
+const held=new Set(),pedalled=[],lifted=new Set();
+async function down(k,vel=.75){lifted.delete(k);await boot();if(ac.state!=='running')ac.resume();if(!bank)return;up(k,true);const note=53+k+12*oct;live.set(k,PRE[preset][1].map(p=>voice(p,note,vel)));held.add(k);light();
+  if(lifted.has(k)){lifted.delete(k);up(k)}}   /* (a quick click let go while the sound was starting: let it go now) */
+function up(k,silent){if(!live.has(k)){if(!silent)lifted.add(k);return}const vs=live.get(k);live.delete(k);held.delete(k);if(pedal)pedalled.push(vs);else release(vs);if(!silent)light()}
+/* --------------------------------------------------------------------- the panel */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cap=document.getElementById('cap');
-const demo=`<p class="why" style="margin-top:14px">A demo, recorded from the firmware: all eight pieces, each on its own instrument, then strings, quadruple, in a cathedral.</p><audio controls preload="none" src="classical-demo.mp3"></audio>`;
-const show=(t,a,b)=>{cap.innerHTML=`<h2>${esc(t)}</h2><p>${esc(a)}</p>${b?`<p class="why">${esc(b)}</p>`:''}${demo}`};
+const demo=`<p class="why" style="margin-top:14px">A demo, recorded from the firmware: all eight pieces, then strings, quadruple, in a cathedral.</p><audio controls preload="none" src="classical-demo.mp3"></audio>`;
+function state(){const st=cap.querySelector('.state');if(st)st.textContent=`${PRE[preset][0]} · ${ROOMS[room][0]} · ${TRACK[track]}${pedal?' · PEDAL DOWN':''} · octave ${oct>0?'+':''}${oct}`}
+const show=(t,a,b)=>{cap.innerHTML=`<h2>${esc(t)}</h2><p>${esc(a)}</p>${b?`<p class="why">${esc(b)}</p>`:''}<p class="state" style="color:var(--gold);font-weight:600;margin-top:12px"></p>${demo}`;state()};
 document.getElementById('knobs').innerHTML=KNOBS.map((k,i)=>`<button class="knob" data-k="${i}"><i style="--r:${-40+i*23}deg"></i>${esc(k[0])}<small>${esc(k[1])}</small></button>`).join('');
 document.getElementById('btns').innerHTML=BTNS.map((b,i)=>`<button class="btn" data-x="${i}">${esc(b[0])}<em>${esc(b[1])}</em></button>`).join('');
-const WHITE=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],NM=['F','G','A','B','C','D','E'];
-let h=WHITE.map((k,w)=>`<button class="key" data-w="${w}" aria-label="key">${NM[w%7]}${w%7===4?(3+Math.floor((w+3)/7)):''}</button>`).join(''),w=0;
-for(let k=0;k<27;k++){if(WHITE.includes(k)){w++;continue}h+=`<button class="blk" style="left:calc(100%/16*${w} - 100%/16*.31)" aria-label="black key"></button>`}
-document.getElementById('kb').innerHTML=h;
+const WHITE=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const kb=document.getElementById('kb');
+function drawKeys(){let h=WHITE.map(k=>`<button class="key" data-key="${k}" aria-label="${NAMES[(53+k+12*oct)%12]}${Math.floor((53+k+12*oct)/12)-1}">${NAMES[(53+k+12*oct)%12]==='C'?'C'+(Math.floor((53+k+12*oct)/12)-1):''}</button>`).join(''),w=0;
+  for(let k=0;k<27;k++){if(WHITE.includes(k)){w++;continue}h+=`<button class="blk" data-key="${k}" style="left:calc(100%/16*${w} - 100%/16*.31)" aria-label="${NAMES[(53+k+12*oct)%12]}"></button>`}kb.innerHTML=h;light()}
+function light(){kb.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('on',held.has(+b.dataset.key)))}
+drawKeys();
 document.getElementById('ctl').innerHTML=[["Keys","Play: a soft touch pianissimo, a hard one fortissimo, louder and brighter as on a real instrument."],...KNOBS.filter(k=>k[0]!=='MASTER').map(k=>[k[0],k[1]+(k[2]?'. '+k[2]:'')]),...BTNS.map(b=>[b[0],b[1]+'. '+b[2]])].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
 document.getElementById('tun').innerHTML=TUN.map(t=>`<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('');
 document.getElementById('ins').innerHTML=INS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
-document.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;
-  document.querySelectorAll('.lit,.on').forEach(x=>x.classList.remove('lit','on'));
-  if(t.dataset.k!==undefined){const k=KNOBS[+t.dataset.k];show(k[0],k[1],k[2]);return}
-  if(t.dataset.x!==undefined){t.classList.add('lit');const b=BTNS[+t.dataset.x];show(b[0]+': '+b[1],b[2],'');return}
-  t.classList.add('on');show('The keys','27 keys, F3 to G5, velocity-sensitive: pianissimo to fortissimo, shown on the screen.','In LEARN the next notes light green. OCT- and OCT+ move the whole range three octaves each way.');
+/* the keys: press and hold; the lower on the key, the harder the note */
+kb.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-key]');if(!t)return;e.preventDefault();t.setPointerCapture?.(e.pointerId);const r=t.getBoundingClientRect();down(+t.dataset.key,Math.max(.25,Math.min(1,.35+(e.clientY-r.top)/r.height*.65)));t.dataset.pid=e.pointerId});
+const lift=e=>{const t=kb.querySelector(`[data-pid="${e.pointerId}"]`);if(t){delete t.dataset.pid;up(+t.dataset.key)}};
+kb.addEventListener('pointerup',lift);kb.addEventListener('pointercancel',lift);
+/* the computer's keyboard: A W S E D F T G Y H U J K O L P ; ' play F3 upward; Z and X the octave */
+const MAP="awsedftgyhujkolp;'";
+document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const i=MAP.indexOf(e.key.toLowerCase());if(i>=0){down(i);return}if(e.key==='z'||e.key==='x')act(e.key==='z'?0:1)});
+document.addEventListener('keyup',e=>{const i=MAP.indexOf(e.key.toLowerCase());if(i>=0)up(i)});
+function act(x){
+  if(x===0||x===1){oct=Math.max(-3,Math.min(3,oct+(x?1:-1)));[...held].forEach(k=>up(k));drawKeys()}
+  else if(x===5){pedal=!pedal;if(!pedal){pedalled.splice(0).forEach(release)}document.querySelector('[data-x="5"]').classList.toggle('lit',pedal)}
+  else if(x===7){setTrack((track+1)%4);document.querySelector('[data-x="7"]').classList.toggle('lit',track>0)}
+  state()}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t||t.dataset.key!==undefined)return;
+  if(t.dataset.k!==undefined){const i=+t.dataset.k,k=KNOBS[i];
+    if(i===2){await boot();preset=(preset+(e.shiftKey?PRE.length-1:1))%PRE.length;show(PRE[preset][0],'Play the keys.','Click PRESETS again for the next instrument.');return}
+    if(i===5){await boot();setRoom((room+1)%ROOMS.length);show('KNOB 2: '+ROOMS[room][0],'Play the keys to hear the room.','Click again for the next room.');return}
+    show(k[0],k[1],k[2]);return}
+  if(t.dataset.x!==undefined){const i=+t.dataset.x,b=BTNS[i];if([0,1,5,7].includes(i)){await boot();act(i)}show(b[0]+': '+b[1],b[2],'')}
 });
-show('Tap a knob, a button or a key','Each says what it does in Big Screen Classical, and why.','');
+show('Play it','Every key plays the firmware’s own sounds: click or touch a key (lower on the key is louder), or type A W S E D F T G on your keyboard.','PRESETS, KNOB 2, OCT−, OCT+, ENV and FX work here too. The others say what they do.');
 }
 </script>
