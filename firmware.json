@@ -10,6 +10,7 @@
   "install": "https://github.com/pfkellogg/fm1-classical",
   "site": "https://aikellogg.com",
   "source": "https://github.com/pfkellogg/fm1-classical",
+  "screenshot": "docs/img/screen-playing.png",
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],

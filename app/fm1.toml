@@ -1,7 +1,7 @@
 # BIG SCREEN CLASSICAL's build settings (tools/build.py)
 name = "BIG-SCREEN-CLASSICAL"
 mirror = true                  # FM-1 Big Screen: the screen, lights and remote on a computer, tablet or TV
-id_prefix = "FM-1_432"          # package identity (each firmware its own)
+id_prefix = "FM-1_434"          # package identity (each firmware its own)
 usb_manufacturer = "aikellogg"
 usb_product = "CLASSICAL FM-1"
 o2 = ["engine.c", "samples.c"]
