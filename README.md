@@ -76,6 +76,21 @@ package carries. fm1-base's installer writes it after the firmware; after an ins
 `python3 base/tools/fm1_resources.py app/build/big-screen-classical-res.bin`. Without it those six are silent and the
 screen says so.
 
+## Installing
+
+Back up what your FM-1 has first. With [M-Flasher](https://github.com/pfkellogg) (or fm1-base's installer page,
+which writes the resources by itself):
+
+    M-Flasher download-mode                       # (SLOOP and some others: hold OCT- and OCT+ for 5 seconds instead)
+    M-Flasher backup ~/Documents/M-Flasher/backups
+    M-Flasher firmware app/build/big-screen-classical.fwsc --yes --restart
+    python3 base/tools/fm1_resources.py app/build/big-screen-classical-res.bin --port "CLASSICAL FM-1"
+    M-Flasher download-mode && M-Flasher restart  # the firmware finds its resources at power-on
+
+The FM-1 shows up as **CLASSICAL FM-1** (USB MIDI and USB audio). Tested on a real FM-1: the harpsichord (from the
+resource region) and the grand piano (from the code area) both play A at 440.0 Hz. To go back, restore your backup
+with M-Flasher.
+
 ## How much of the FM-1 it uses
 
 Measured in Joakim Eriksson's [FM-1 emulator](https://joakimeriksson.github.io/fm1-emu) at the chip's real cycle
