@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BIG SCREEN CLASSICAL: the guide</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.65in 0.7in; }
+:root { --wine:#5a1428; --gold:#b8862f; --ink:#1e1418; --muted:#5e4c52; --line:#e3d6c4; --cream:#fbf6ee; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--ink); font: 13pt/1.45 "Avenir Next", "Helvetica Neue", Arial, sans-serif; }
+h1,h2,h3 { font-family: Baskerville, "Times New Roman", serif; color:var(--wine); margin:0; line-height:1.1; }
+h1 { font-size: 40pt; letter-spacing: .5pt; }
+h2 { font-size: 22pt; margin: 0 0 10pt; padding-bottom: 4pt; border-bottom: 2pt solid var(--gold); }
+h3 { font-size: 15pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 8pt; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.kicker { font-weight: 700; letter-spacing: 2pt; color: var(--gold); font-size: 11pt; text-transform: uppercase; }
+.cover { display:grid; grid-template-columns: 3.4in 1fr; gap: .35in; align-items:start; margin-top: .2in; }
+.screen { width:100%; image-rendering: pixelated; border: 6pt solid #120a0d; border-radius: 6pt; }
+.lead { font-size: 15pt; line-height: 1.4; }
+ul.big { padding-left: 16pt; margin: 6pt 0 0; } ul.big li { margin: 3pt 0; }
+.qrs { display:flex; gap: .3in; margin-top: .3in; }
+.qr { text-align:center; font-size: 11pt; color: var(--muted); }
+.qr img { width: 1.35in; display:block; margin: 0 auto 4pt; }
+.qr b { color: var(--ink); display:block; font-size: 12pt; }
+.note { background: var(--cream); border-left: 4pt solid var(--gold); padding: 8pt 12pt; margin: 10pt 0; font-size: 12pt; }
+table { width:100%; border-collapse: collapse; font-size: 10.5pt; line-height:1.28; }
+th, td { text-align:left; vertical-align: top; padding: 2.5pt 6pt; border-bottom: 1pt solid var(--line); }
+th { color: var(--wine); font-size: 10.5pt; letter-spacing: 1pt; text-transform: uppercase; }
+td.k { font-weight: 800; white-space: nowrap; width: 1.2in; color: var(--wine); }
+tr { page-break-inside: avoid; }
+.shots { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10pt; margin: 8pt 0 12pt; }
+.shots figure { margin:0; text-align:center; font-size: 10.5pt; color: var(--muted); }
+.shots img { width:100%; image-rendering: pixelated; border: 3pt solid #120a0d; border-radius: 3pt; }
+pre { background:#1e1418; color:#f3e7d3; padding: 10pt 12pt; border-radius: 5pt; font: 10pt/1.5 Menlo, monospace; white-space: pre-wrap; margin: 6pt 0 10pt; }
+ol li { margin: 4pt 0; }
+.foot { font-size: 10.5pt; color: var(--muted); }
+code { font: 10.5pt Menlo, monospace; background: var(--cream); padding: 0 3pt; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="kicker">Free firmware for the M-VAVE FM-1 · Version 1.0</div>
+  <h1>BIG SCREEN<br>CLASSICAL</h1>
+  <div class="cover">
+    <img class="screen" src="screen-playing.png" alt="The FM-1 screen playing the Prelude in C on a harpsichord">
+    <div>
+      <p class="lead">The best classical sounds we could fit in an FM-1, and a way to play them that a pianist, a harpsichordist or a student would recognise.</p>
+      <ul class="big">
+        <li><b>21 instruments</b>, recorded: grand piano, harpsichord, pipe organ, strings, violin, cello, harp, flute, horn, choir, bells and more</li>
+        <li><b>7 historical tunings</b> and concert pitch from Baroque 415 to 466</li>
+        <li><b>6 rooms</b>, from a dry studio to a cathedral</li>
+        <li><b>Double, Triple, Quadruple</b> tracking: one player becomes a section</li>
+        <li><b>8 classics</b> to hear, or to learn with the key lights</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="qr_video.png" alt=""><b>Watch the video</b>youtu.be/n0A4yAGm9Ks</div>
+    <div class="qr"><img src="qr_page.png" alt=""><b>Download it</b>aikellogg.com/classical</div>
+  </div>
+  <div class="note">Shows big in <b>FM-1 Big Screen</b> on your computer, tablet or TV: the notes appear on a grand staff, and GLO can hand the sound to Big Screen's full-size instruments.</div>
+</section>
+
+<section class="page">
+  <h2>Every control, and why it is there</h2>
+  <table>
+    <tr><th>Control</th><th>What it does</th><th>Why</th></tr>
+    <tr><td class="k">Keys</td><td>Play. Soft is pianissimo, hard is fortissimo (the screen shows PP to FF).</td><td>A harder note is louder and brighter, as on a real instrument.</td></tr>
+    <tr><td class="k">OCT- / OCT+</td><td>The octave, three each way.</td><td>27 keys; Bach needs more.</td></tr>
+    <tr><td class="k">PRESETS</td><td>The instrument: 21 of them.</td><td></td></tr>
+    <tr><td class="k">ALGORITHM</td><td>The tuning: Equal, Werckmeister III, Kirnberger III, Vallotti, Meantone, Pythagorean, Just.</td><td>Bach did not play in equal temperament. Each key has its own colour, and you can hear it.</td></tr>
+    <tr><td class="k">SELECT</td><td>The piece. Each brings its own instrument and tempo.</td><td></td></tr>
+    <tr><td class="k">PLAY</td><td>The FM-1 plays the piece, both hands, on the staff.</td><td>Hear how it goes first.</td></tr>
+    <tr><td class="k">REC</td><td>LEARN: the keys light the next notes; play them and the left hand answers. BRAVO at the end.</td><td>Learn at your own speed, with the accompaniment around you.</td></tr>
+    <tr><td class="k">KNOB 1</td><td>How much of the room you hear.</td><td></td></tr>
+    <tr><td class="k">KNOB 2</td><td>The room: Dry, Studio, Chamber, Concert Hall, Church, Cathedral.</td><td>A harpsichord belongs in a chamber, an organ in a church.</td></tr>
+    <tr><td class="k">KNOB 3</td><td>Tone, dark to bright.</td><td></td></tr>
+    <tr><td class="k">KNOB 4</td><td>Tempo: Largo, Adagio, Andante, Moderato, Allegro, Presto.</td><td></td></tr>
+    <tr><td class="k">FX</td><td>Tracking: Solo, Double, Triple, Quadruple.</td><td>A section is many players, never exactly together.</td></tr>
+    <tr><td class="k">ENV</td><td>The sustain pedal (lit while down). A MIDI pedal works too.</td><td></td></tr>
+    <tr><td class="k">LFO</td><td>Vibrato on bowed, sung and blown instruments.</td><td>It starts a moment into the note, as a player's does.</td></tr>
+    <tr><td class="k">EDIT</td><td>A layer: strings, choir, organ or a flute an octave up.</td><td></td></tr>
+    <tr><td class="k">SEL</td><td>The split: a bass below middle C.</td><td></td></tr>
+    <tr><td class="k">ARP</td><td>Alberti, Arpeggio or Harp. Hold a chord.</td><td>The Alberti bass is half of Mozart.</td></tr>
+    <tr><td class="k">GLO</td><td>The sound: the FM-1's own, or BIG SCREEN. Hold 1 second: concert pitch.</td><td>No limits on the computer.</td></tr>
+    <tr><td class="k">SEQ</td><td>The metronome.</td><td></td></tr>
+    <tr><td class="k">HOME</td><td>The controls, on two pages.</td><td></td></tr>
+    <tr><td class="k">SAVE</td><td>Keeps all of this.</td><td></td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>What you will see</h2>
+  <div class="shots">
+    <figure><img src="s_play.png" alt=""><figcaption>PLAY: a piece on the staff</figcaption></figure>
+    <figure><img src="s_learn.png" alt=""><figcaption>LEARN: the next notes light up</figcaption></figure>
+    <figure><img src="s_inst.png" alt=""><figcaption>Choosing an instrument</figcaption></figure>
+    <figure><img src="s_big.png" alt=""><figcaption>GLO: BIG SCREEN sound</figcaption></figure>
+  </div>
+
+  <h2>The instruments</h2>
+  <table>
+    <tr><th>Instrument</th><th>Made from</th></tr>
+    <tr><td class="k">Grand piano</td><td>Salamander Grand Piano (a Yamaha C5), Alexander Holm</td></tr>
+    <tr><td class="k">Harpsichord</td><td>VCSL Flemish harpsichord</td></tr>
+    <tr><td class="k">Pipe organ</td><td>VCSL pipe organ (Simon Dalzell, Ivy Audio)</td></tr>
+    <tr><td class="k">Strings, violin, cello, pizzicato</td><td>VSCO 2 string sections and solo violin</td></tr>
+    <tr><td class="k">Harp, flute, horn</td><td>VSCO 2</td></tr>
+    <tr><td class="k">Choir</td><td>GeneralUser GS (S. Christian Collins)</td></tr>
+    <tr><td class="k">Tubular bells</td><td>VCSL</td></tr>
+    <tr><td class="k">Celesta, glockenspiel, timpani, music box</td><td>Synthesised as they play</td></tr>
+    <tr><td class="k">5 ensembles</td><td>String Orchestra, Piano &amp; Strings, Cathedral Choir, Pastorale, Tutti</td></tr>
+  </table>
+
+  <h3>The eight pieces</h3>
+  <p>Ode to Joy · Für Elise · Prelude in C (Bach) · Canon in D (Pachelbel) · Eine kleine Nachtmusik · Minuet in G · Brahms' Lullaby · Twinkle (Mozart's theme)</p>
+</section>
+
+<section class="page">
+  <h2>Installing</h2>
+  <div class="note"><b>Back up your FM-1 first.</b> To go back later, restore the backup with M-Flasher.</div>
+  <ol>
+    <li>Download <b>big-screen-classical.fwsc</b> and <b>big-screen-classical-res.bin</b> from aikellogg.com/classical or the GitHub release.</li>
+    <li>Install the firmware with M-Flasher (SLOOP users: hold OCT- and OCT+ for 5 seconds instead of download-mode).</li>
+    <li>Write the instrument file (the harpsichord, harp, organ, bells, pizzicato and choir live there).</li>
+    <li>Restart the FM-1. It appears as <b>CLASSICAL FM-1</b>.</li>
+  </ol>
+<pre>M-Flasher download-mode
+M-Flasher backup ~/Documents/M-Flasher/backups
+M-Flasher firmware big-screen-classical.fwsc --yes --restart
+python3 base/tools/fm1_resources.py big-screen-classical-res.bin --port "CLASSICAL FM-1"
+M-Flasher download-mode &amp;&amp; M-Flasher restart</pre>
+  <p>Without step 3, six instruments are silent and the screen says so.</p>
+
+  <h3>BIG SCREEN sound</h3>
+  <p>Press <b>GLO</b>. The FM-1 goes quiet and every note goes over USB to FM-1 Big Screen, whose <b>Rich</b> sound plays it with full-size instruments. In FM-1 Big Screen, set Sound to Rich (Auto).</p>
+
+  <h3>Credits</h3>
+  <p class="foot">Built on fm1-base by Charles Vestal (MPL-2.0). Piano: Salamander Grand Piano by Alexander Holm (CC-BY 3.0). Strings, harp, flute, horn: VSCO 2 Community Edition; harpsichord, organ, bells: VCSL; both by Versilian Studios (CC0). Choir: GeneralUser GS by S. Christian Collins. Double tracking after Abbey Road's ADT (1966). The pieces are in the public domain. Firmware: MIT licence, github.com/pfkellogg/fm1-classical.</p>
+  <p class="foot">Made by Patrick Kellogg · aikellogg.com · Support the Patrick Kellogg Foundation for the Performing Arts: ko-fi.com/aikellogg</p>
+</section>
+
+</body>
+</html>
