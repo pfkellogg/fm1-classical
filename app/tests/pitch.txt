@@ -1,0 +1,169 @@
+wait 700
+turn K2 -9
+wait 100
+wav p00.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p01.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p02.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p03.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p04.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p05.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p06.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p07.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p08.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p09.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p10.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p11.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p12.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p13.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p14.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p15.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p16.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p17.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p18.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p19.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
+turn PRESET 1
+wait 200
+wav p20.wav
+key 16 down 100
+wait 1200
+key 16 up
+wait 600
+wavstop
