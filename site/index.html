@@ -1,0 +1,152 @@
+<title>BIG SCREEN CLASSICAL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a concert programme
+   IDEA the FM-1 as a concert instrument: its panel annotated like a programme note
+   PICTURE the whole FM-1 panel drawn large; each control says what it does and why
+   COLOUR night, wine, gold, paper
+   TYPE Cormorant Garamond + Inter
+   LAYOUT laptop: title, the panel with its note at right; phone: title, panel, note */
+:root{color-scheme:dark;--bg:#1a1418;--panel:#241c20;--edge:#3d3036;--ink:#f0e6d2;--mute:#b3a796;--gold:#e8c478;--wine:#5c1628;--paper:#f6efde;--green:#1e9646}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{height:4px;background:var(--gold)}
+h1{font:700 clamp(42px,6.5vw,80px)/1 "Cormorant Garamond",Georgia,serif;margin:0;color:var(--gold)}
+.lede{font-size:clamp(17px,1.8vw,20px);max-width:46em;margin:.6em 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.facts{display:flex;gap:22px;flex-wrap:wrap}
+.fact b{display:block;font:700 40px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.fact span{font-size:13px;color:var(--mute)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start}
+.fm1{background:linear-gradient(#3a3036,#261e22);border:1px solid #4d3f45;border-radius:22px;padding:18px}
+.row1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.screen{width:clamp(150px,22vw,240px);aspect-ratio:1;border-radius:6px;border:6px solid #0b0b0d;image-rendering:pixelated;display:block}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.knob{background:none;border:0;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;font:600 11px Inter,sans-serif;text-align:center}
+.knob i{width:clamp(34px,4.4vw,52px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#76666e,#2a2226 70%);border:2px solid #120e10;position:relative;display:block}
+.knob i::after{content:"";position:absolute;left:50%;top:10%;width:3px;height:32%;background:var(--gold);border-radius:2px;transform:translateX(-50%) rotate(var(--r,30deg));transform-origin:50% 125%}
+.knob small{color:var(--mute);font-weight:500;font-size:11px;line-height:1.2}
+.btns{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:18px 0 12px}
+.btn{background:#1d171a;border:1px solid #0e0b0c;border-radius:6px;color:var(--ink);font:700 10px Inter,sans-serif;padding:9px 0 7px;cursor:pointer}
+.btn.lit{background:#4e3c18;color:var(--gold);box-shadow:0 0 10px #e8c47855}
+.btn em{display:block;font-style:normal;font-weight:500;color:var(--mute);font-size:9.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.kb{position:relative;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;height:clamp(110px,13vw,150px)}
+.key{background:linear-gradient(#fbf6ea,#e6dfcf);border:0;border-radius:0 0 6px 6px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;font:600 10px Inter,sans-serif;color:#7a6e60}
+.key.on{background:var(--gold)}
+.blk{position:absolute;top:0;width:calc(100%/16*.62);height:58%;background:linear-gradient(#2c2c33,#0d0d10);border:0;border-radius:0 0 4px 4px;cursor:pointer}
+.blk.on{background:var(--gold)}
+.cap{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px;position:sticky;top:16px}
+.cap h2{font:700 32px/1.05 "Cormorant Garamond",serif;margin:0 0 6px;color:var(--gold)}
+.cap p{margin:.5em 0 0}
+.cap .why{color:var(--mute);font-size:14px}
+audio{width:100%;margin-top:14px}
+h3{font:700 34px/1.05 "Cormorant Garamond",serif;margin:0 0 14px;color:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:8px 10px 8px 0;border-top:1px solid var(--edge);vertical-align:top}
+td:first-child{font-weight:700;color:var(--gold);white-space:nowrap;width:1%}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shots figure{margin:0}
+.shots img{width:100%;border-radius:6px;border:4px solid #000;image-rendering:pixelated;display:block}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.tun{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tun div{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:12px}
+.tun b{display:block;color:var(--gold)}
+.tun span{font-size:14px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;max-width:62em}
+.btn:focus-visible,.key:focus-visible,.knob:focus-visible,.blk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.cap{position:static}.two{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row1{grid-template-columns:minmax(0,1fr)}.screen{margin:0 auto}.btns{grid-template-columns:repeat(7,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.fm1{padding:12px}}
+</style>
+
+<div class="rule"></div>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Big Screen Classical</h1>
+    <p class="lede">The best classical sounds we could fit in an M-VAVE FM-1: real recorded instruments, the tunings Bach and Mozart knew, concert halls and cathedrals, and one player turned into a section.</p>
+  </div>
+  <div class="facts"><div class="fact"><b>21</b><span>instruments</span></div><div class="fact"><b>7</b><span>tunings</span></div><div class="fact"><b>6</b><span>rooms</span></div><div class="fact"><b>8</b><span>pieces to learn</span></div></div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0"><div class="wrap stage">
+  <div class="fm1" aria-label="The FM-1's panel">
+    <div class="row1"><img class="screen" src="s_play.png" alt="The Prelude in C on the FM-1's screen"><div class="knobs" id="knobs"></div></div>
+    <div class="btns" id="btns"></div>
+    <div class="kb" id="kb"></div>
+  </div>
+  <aside class="cap" id="cap" aria-live="polite"></aside>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h3>Every control, and why</h3>
+    <div class="scroll"><table id="ctl"></table></div>
+  </div>
+  <div>
+    <h3>On the screen</h3>
+    <div class="shots">
+      <figure><img src="s_free.png" alt=""><figcaption>Your notes, written as you play</figcaption></figure>
+      <figure><img src="s_play.png" alt=""><figcaption>PLAY: the Prelude in C</figcaption></figure>
+      <figure><img src="s_learn.png" alt=""><figcaption>REC: learn it, the next note lit green</figcaption></figure>
+      <figure><img src="s_big.png" alt=""><figcaption>GLO: BIG SCREEN sound, pedal, triple</figcaption></figure>
+      <figure><img src="s_inst.png" alt=""><figcaption>Strings in Werckmeister III</figcaption></figure>
+    </div>
+    <p class="note">In FM-1 Big Screen the same screen fills a computer, tablet or TV.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h3>Seven tunings</h3>
+  <p class="note">Turn ALGORITHM. In equal temperament every key sounds the same; in the older tunings each key has its own colour, the reason Bach wrote in all 24.</p>
+  <div class="tun" id="tun"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h3>The instruments</h3>
+    <div class="scroll"><table id="ins"></table></div>
+  </div>
+  <div>
+    <h3>BIG SCREEN sound</h3>
+    <p>The FM-1's flash holds about 650 KB of sound. <b>GLO</b> sends every note instead to FM-1 Big Screen on your computer, tablet or TV, which plays it with its full-size instruments: no flash, no processor to fit in. The pedal stays the FM-1's. Set FM-1 Big Screen's Sound to Rich.</p>
+    <p class="note">Piano: Salamander Grand Piano (Alexander Holm, CC-BY 3.0). Strings, harp, flute, horn: VSCO 2 Community Edition. Harpsichord, organ (Simon Dalzell, Ivy Audio), bells: VCSL. Both by Versilian Studios, CC0. Choir: GeneralUser GS (S. Christian Collins). Built on fm1-base by Charles Vestal. Pieces in the public domain. Demo recorded from the firmware in the FM-1 simulator. Made by Patrick Kellogg, aikellogg.com.</p>
+  </div>
+</div></section>
+</main>
+<div class="rule"></div>
+
+<script>
+{
+const KNOBS=[["SELECT","The piece (8)","Ode to Joy, Für Elise, the Prelude in C, Canon in D, Eine kleine Nachtmusik, the Minuet in G, Brahms' Lullaby, Mozart's Twinkle theme. Each brings its own instrument and tempo."],["ALGORITHM","The tuning (7)","Equal, Werckmeister III, Kirnberger III, Vallotti, meantone, Pythagorean, just. The music of each age in the tuning it was written for."],["PRESETS","The instrument (21)","From the grand piano to a string orchestra, a cathedral choir with organ, a pastorale of flute and strings."],["MASTER","Volume",""],["KNOB 1","How much of the room",""],["KNOB 2","The room","Dry, studio, chamber, concert hall, church, cathedral: each its own size, decay up to 6.5 s, early delay and darkness, as on Erik37."],["KNOB 3","Tone: dark to bright",""],["KNOB 4","Tempo","Named as a musician would: largo, adagio, andante, moderato, allegro, presto."]];
+const BTNS=[["OCT-","Octave down","Three octaves each way: Bach needs more than 27 keys."],["OCT+","Octave up",""],["HOME","The controls","Every control on two pages."],["EDIT","Layer","A second sound under every note: strings, choir, organ, or a flute an octave up."],["SEL","Split","A bass below middle C (cello, pizzicato, harp or timpani) while you play the tune above."],["ENV","Sustain pedal","Lit while it is down. A MIDI pedal works too."],["LFO","Vibrato","On the bowed, sung and blown instruments, starting a moment into the note as a player's does."],["FX","Tracking","Solo, double, triple, quadruple: Abbey Road's ADT with up to three copies, each a few milliseconds late and wandering on its own, spread across the stage. A section is many players, never exactly together: this is what makes one sound like many."],["GLO","Sound","The FM-1's own, or BIG SCREEN: every note to FM-1 Big Screen's full-size instruments. Held a second: concert pitch, 440 to Baroque 415 or Venetian 466."],["ARP","Arpeggio","Alberti (the classical low-high-middle-high bass, half of Mozart), arpeggio, or harp. Hold a chord."],["SEQ","Metronome","A wood block on each beat, higher on the first of four."],["SAVE","Save","Keeps all of this."],["REC","Learn","The keys light the next notes in green; play them and the left hand answers, then the piece waits for you. BRAVO at the end, with how many you got right."],["PLAY","Play","The FM-1 plays the piece, both hands, on the staff with a playhead."]];
+const TUN=[["Equal","Today's piano: every key alike."],["Werckmeister III","Bach's day, 1691: near keys sweet, far keys restless."],["Kirnberger III","Bach's pupil, 1779: pure C major thirds."],["Vallotti","Italy, the 1750s: gentle and even."],["Meantone","The Renaissance: pure thirds, and a wolf in the far keys."],["Pythagorean","The Middle Ages: pure fifths, bright thirds."],["Just (C)","Pure chords in C, out of tune elsewhere."]];
+const INS=[["Grand piano","Salamander Grand (Yamaha C5)"],["Harpsichord","VCSL Flemish harpsichord"],["Pipe organ","VCSL pipe organ"],["Strings","VSCO 2 cello and violin sections"],["Solo violin","VSCO 2 solo violin"],["Cello","VSCO 2 cello section"],["Pizzicato","VSCO 2 violins, plucked"],["Harp","VSCO 2 concert harp"],["Flute","VSCO 2 flute"],["French horn","VSCO 2 F horn"],["Choir","GeneralUser GS"],["Tubular bells","VCSL tubular bells"],["Celesta, glockenspiel, timpani, music box","Synthesised: struck resonators"],["String orchestra, piano & strings, cathedral choir, pastorale, tutti","Two together"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap=document.getElementById('cap');
+const demo=`<p class="why" style="margin-top:14px">A demo, recorded from the firmware: all eight pieces, each on its own instrument, then strings, quadruple, in a cathedral.</p><audio controls preload="none" src="classical-demo.mp3"></audio>`;
+const show=(t,a,b)=>{cap.innerHTML=`<h2>${esc(t)}</h2><p>${esc(a)}</p>${b?`<p class="why">${esc(b)}</p>`:''}${demo}`};
+document.getElementById('knobs').innerHTML=KNOBS.map((k,i)=>`<button class="knob" data-k="${i}"><i style="--r:${-40+i*23}deg"></i>${esc(k[0])}<small>${esc(k[1])}</small></button>`).join('');
+document.getElementById('btns').innerHTML=BTNS.map((b,i)=>`<button class="btn" data-x="${i}">${esc(b[0])}<em>${esc(b[1])}</em></button>`).join('');
+const WHITE=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],NM=['F','G','A','B','C','D','E'];
+let h=WHITE.map((k,w)=>`<button class="key" data-w="${w}" aria-label="key">${NM[w%7]}${w%7===4?(3+Math.floor((w+3)/7)):''}</button>`).join(''),w=0;
+for(let k=0;k<27;k++){if(WHITE.includes(k)){w++;continue}h+=`<button class="blk" style="left:calc(100%/16*${w} - 100%/16*.31)" aria-label="black key"></button>`}
+document.getElementById('kb').innerHTML=h;
+document.getElementById('ctl').innerHTML=[["Keys","Play: a soft touch pianissimo, a hard one fortissimo, louder and brighter as on a real instrument."],...KNOBS.filter(k=>k[0]!=='MASTER').map(k=>[k[0],k[1]+(k[2]?'. '+k[2]:'')]),...BTNS.map(b=>[b[0],b[1]+'. '+b[2]])].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+document.getElementById('tun').innerHTML=TUN.map(t=>`<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('');
+document.getElementById('ins').innerHTML=INS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  document.querySelectorAll('.lit,.on').forEach(x=>x.classList.remove('lit','on'));
+  if(t.dataset.k!==undefined){const k=KNOBS[+t.dataset.k];show(k[0],k[1],k[2]);return}
+  if(t.dataset.x!==undefined){t.classList.add('lit');const b=BTNS[+t.dataset.x];show(b[0]+': '+b[1],b[2],'');return}
+  t.classList.add('on');show('The keys','27 keys, F3 to G5, velocity-sensitive: pianissimo to fortissimo, shown on the screen.','In LEARN the next notes light green. OCT- and OCT+ move the whole range three octaves each way.');
+});
+show('Tap a knob, a button or a key','Each says what it does in Big Screen Classical, and why.','');
+}
+</script>
