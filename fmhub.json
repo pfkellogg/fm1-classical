@@ -2,8 +2,11 @@
   "what": "Classical music on the FM-1: real recorded piano, harpsichord, organ, strings, violin, cello, harp, flute, horn, choir and bells; seven historical tunings, concert pitch 415 to 466, rooms up to a cathedral, Double to Quadruple tracking, and eight classics to hear or learn with the key lights.",
   "author": "Patrick Kellogg",
   "displayname": "BIG SCREEN CLASSICAL",
-  "kinds": ["synth"],
+  "kinds": [
+    "synth"
+  ],
   "image": "docs/card.png",
   "color": "#E8C478",
-  "sounds": "licensed: Salamander Grand Piano by Alexander Holm, CC-BY 3.0; VSCO 2 Community Edition and VCSL by Versilian Studios, CC0; choir from GeneralUser GS by S. Christian Collins, GeneralUser GS License v2.0"
+  "sounds": "licensed: Salamander Grand Piano by Alexander Holm, CC-BY 3.0; VSCO 2 Community Edition and VCSL by Versilian Studios, CC0; choir from GeneralUser GS by S. Christian Collins, GeneralUser GS License v2.0",
+  "verify": "hub-15b32a01"
 }
