@@ -13,7 +13,9 @@ wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Sc
 - **The printable guide (PDF, 4 pages, large print):** [aikellogg.com/classical/big-screen-classical-guide.pdf](https://aikellogg.com/classical/big-screen-classical-guide.pdf)
   (source: `docs/guide/guide.html`, printed with Chrome)
 - **Download page:** [aikellogg.com/classical](https://aikellogg.com/classical/), or the
-  [v1.1.2 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.1.2)
+  [v1.1.3 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.1.3)
+- **New in 1.1.3:** the screen reader (FM-1 Big Screen, aikellogg.com/speak, Charles Vestal's FM-1 Screen Reader)
+  says a repeated word once: STRINGS was spoken "strings strings".
 - **New in 1.1.2:** FM-1 Big Screen's spyglass shows the instrument's name in both sounds (it was only sent in
   BIG SCREEN, and then every frame instead of every 3 seconds); the top row of keys (C#5 to G5 at octave 0) plays at
   the touch of your recent notes, since it has no velocity converter and read the keys as soft and dark; STRINGS uses
@@ -104,7 +106,7 @@ FM-1, open [Install RICH](https://aikellogg.com/classical/rich/install/) in Chro
 updates itself (no M-Flasher, no download mode) and the page writes the instruments right after. Tested on a real FM-1
 2026-12-03: Rich 1.0 → Basic → Rich through the two pages, the harpsichord (from the instruments) playing after.
 
-Building both: `tools/make_editions.sh 1.1.2` (dist/basic, dist/rich, and each one's installer page in dist/site/).
+Building both: `tools/make_editions.sh 1.1.3` (dist/basic, dist/rich, and each one's installer page in dist/site/).
 Basic's samples: `tools/build_samples.py --basic`.
 
 ## Installing
