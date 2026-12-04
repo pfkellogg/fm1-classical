@@ -3,9 +3,10 @@
 **The best classical sounds we could fit in an M-VAVE FM-1, and a way to play them that a pianist, a harpsichordist
 or a student would recognise.** Real recorded instruments (a Yamaha grand, a Flemish harpsichord, a pipe organ, string
 sections, a solo violin, a cello section, a concert harp, a flute, a French horn, a choir, tubular bells), seven
-historical tunings, concert pitch from Baroque 415 to Venetian 466, rooms from a dry studio to a cathedral, and our
+historical tunings, concert pitch from Baroque 415 to Venetian 466, rooms from a dry studio to a cathedral and the Taj Mahal, and our
 Double tracking grown into Triple and Quadruple, so one violin becomes a section. Eight classics play by themselves or
-wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Screen.
+wait for you to learn them, a ninth piece is improvised by the FM-1 itself (after Paul Horn's *Inside*, 1968), and the
+notes appear on a grand staff in FM-1 Big Screen.
 
 ![The Prelude in C playing on a harpsichord](docs/img/screen-playing.png)
 
@@ -14,6 +15,10 @@ wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Sc
   (source: `docs/guide/guide.html`, printed with Chrome)
 - **Download page:** [aikellogg.com/classical](https://aikellogg.com/classical/), or the
   [v1.1.3 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.1.3)
+- **New in 1.2.0 (in the source, not released yet):** Inside the Taj Mahal, after Paul Horn's 1968 album recorded alone
+  under its dome. KNOB 2 has a seventh room, **TAJ MAHAL** (a note hangs about 20 s); PRESETS has **TAJ MAHAL FLUTE**
+  (one flute under the dome; choosing it takes you into that room); SELECT has a ninth piece, **TAJ MAHAL
+  IMPROVISATION**, that the FM-1 writes itself, new at every PLAY (see [The Taj Mahal](#the-taj-mahal)).
 - **New in 1.1.3:** the screen reader (FM-1 Big Screen, aikellogg.com/speak, Charles Vestal's FM-1 Screen Reader)
   says a repeated word once: STRINGS was spoken "strings strings".
 - **New in 1.1.2:** FM-1 Big Screen's spyglass shows the instrument's name in both sounds (it was only sent in
@@ -28,13 +33,13 @@ wait for you to learn them, and the notes appear on a grand staff in FM-1 Big Sc
 |---|---|---|
 | **Keys** | Play. A soft touch is pianissimo, a hard one fortissimo (the screen shows PP to FF). | The FM-1's keys sense velocity; a harder note is louder *and* brighter, as on a real instrument. The top seven keys (C#5 to G5 at octave 0) are on a row with no converter: they play at the touch of your recent notes on the others. |
 | **OCT- / OCT+** | The octave, three each way. | The FM-1 has 27 keys; Bach needs more. |
-| **PRESETS** | The instrument: 21 of them (below). | |
+| **PRESETS** | The instrument: 22 of them (below). | |
 | **ALGORITHM** | The tuning: EQUAL, WERCKMEISTER III (Bach's day, 1691), KIRNBERGER III (1779), VALLOTTI (1750s), MEANTONE (Renaissance: pure thirds), PYTHAGOREAN (medieval: pure fifths), JUST (pure chords in C). | Bach did not play in equal temperament. In Werckmeister C major is sweet and F sharp major restless, and that difference is part of the music. You can hear it here. |
-| **SELECT** | The piece: Ode to Joy, Für Elise, the Prelude in C, Canon in D, Eine kleine Nachtmusik, the Minuet in G, Brahms' Lullaby, Mozart's Twinkle theme. Each brings its own instrument and tempo. | |
+| **SELECT** | The piece: Ode to Joy, Für Elise, the Prelude in C, Canon in D, Eine kleine Nachtmusik, the Minuet in G, Brahms' Lullaby, Mozart's Twinkle theme, and TAJ MAHAL IMPROVISATION (made by the FM-1, new at every PLAY). Each brings its own instrument and tempo. | |
 | **PLAY** | The FM-1 plays the piece, both hands, on the staff with a playhead. | Hear how it goes before you learn it. |
 | **REC** | LEARN: the keys light the next notes of the melody in green; when you play them, the left hand plays its part and the piece waits for your next notes. At the end: BRAVO and how many you got right. | You learn at your own speed, with the accompaniment around you. |
 | **KNOB 1** | How much of the room you hear. | |
-| **KNOB 2** | The room: DRY, STUDIO, CHAMBER, CONCERT HALL, CHURCH, CATHEDRAL, each with its own size, decay (up to 6.5 s), early delay and darkness, as on Erik37. | A harpsichord belongs in a chamber, an organ in a church. |
+| **KNOB 2** | The room: DRY, STUDIO, CHAMBER, CONCERT HALL, CHURCH, CATHEDRAL, TAJ MAHAL, each with its own size, decay (6.5 s in the cathedral, about 20 s under the Taj Mahal's dome), early delay and darkness, as on Erik37. | A harpsichord belongs in a chamber, an organ in a church. |
 | **KNOB 3** | Tone, dark to bright. | |
 | **KNOB 4** | Tempo, named as a musician would: LARGO, ADAGIO, ANDANTE, MODERATO, ALLEGRO, PRESTO. | |
 | **FX** | Tracking: SOLO, DOUBLE, TRIPLE, QUADRUPLE. | Abbey Road's ADT (FM-1 Big Screen's Double) with one, two or three copies, each a few milliseconds late and wandering on its own, spread across the stage. A section is many players, never exactly together: this is what makes one player sound like many. |
@@ -73,6 +78,7 @@ equal temperament with its own reverb. In both sounds the firmware tells FM-1 Bi
 | PIZZICATO | VSCO 2's violin section, plucked: 5 notes | resources |
 | HARP | VSCO 2's concert harp: 7 notes | resources |
 | FLUTE | VSCO 2's flute, with vibrato: 5 notes | code |
+| TAJ MAHAL FLUTE | The flute, alone in the middle, softer start and longer release; takes you into the TAJ MAHAL room | code |
 | FRENCH HORN | VSCO 2's F horn: 5 notes | code |
 | CHOIR | Rendered from GeneralUser GS (S. Christian Collins): 6 notes | resources |
 | TUBULAR BELLS | VCSL's tubular bells: 4 notes | resources |
@@ -90,6 +96,24 @@ package carries. fm1-base's installer writes it after the firmware; after an ins
 `python3 base/tools/fm1_resources.py app/build/big-screen-classical-res.bin`. Without it those six are silent and the
 screen says so.
 
+## The Taj Mahal
+
+In April 1968 the flutist Paul Horn played alone, at night, inside the Taj Mahal; its marble dome held each note long
+after he stopped, so his lines came back to him as chords (*Inside*, 1969). Three things here are after that sound:
+
+- **TAJ MAHAL room** (KNOB 2, after CATHEDRAL): the largest room, a long early delay, and a decay of about 20 s with
+  the highs fading first. It works with every instrument.
+- **TAJ MAHAL FLUTE** (PRESETS, one step left of GRAND PIANO): the flute, centred, with a softer start and a longer
+  release. Choosing it moves you into the TAJ MAHAL room with at least 70 % of it (KNOB 1). LFO adds vibrato.
+- **TAJ MAHAL IMPROVISATION** (SELECT, the ninth piece, "after Paul Horn"): the FM-1 writes its own flute line every
+  time you press PLAY (`improv_make` in `app/app.c`), about five minutes long, at Larghetto 60. D dorian from D4 to D6;
+  phrases of three to eight notes, mostly steps with quick turns and an occasional leap; each phrase comes to rest on a
+  long D, A or F and is followed by 2 to 8 s of rest so the dome answers; about a third of the phrases echo the one
+  before a fourth or a fifth away; the line climbs to its highest two thirds of the way through and ends on a long D.
+  REC (LEARN) works with it too: a new tune to follow every time.
+
+No recording of Paul Horn is used or imitated note for note: the improvisations are the FM-1's own.
+
 ## Two editions: Basic and Rich
 
 | | BASIC | RICH |
@@ -100,7 +124,7 @@ screen says so.
 | GLO: BIG SCREEN sound | no: a flashing panel says it needs the Rich samples, and where to get them | yes |
 | Screen title | BIG SCREEN CLASSICAL BASIC | BIG SCREEN CLASSICAL |
 
-Everything else (21 instruments, tunings, rooms, tracking, pieces, LEARN) is the same. Both have the same identity,
+Everything else (22 instruments, tunings, rooms, tracking, pieces, LEARN) is the same. Both have the same identity,
 so either installs over the other as an update and keeps the saved settings. **Basic to Rich:** with Basic on the
 FM-1, open [Install RICH](https://aikellogg.com/classical/rich/install/) in Chrome or Edge and click Install: Basic
 updates itself (no M-Flasher, no download mode) and the page writes the instruments right after. Tested on a real FM-1
