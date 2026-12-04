@@ -454,6 +454,11 @@ static void input(void)
         case EN_PRESET:
             set.c.preset = (uint8_t)((set.c.preset + NPRESET + (e > 0 ? 1u : NPRESET - 1u)) % NPRESET);
             changed(R_INFO);
+            if (set.c.preset == P_TAJ && set.c.room != R_TAJ) {   /* the flute needs its dome */
+                set.c.room = R_TAJ;
+                if (set.c.verb < 14u)
+                    set.c.verb = 14;
+            }
             say_sound();
             app_say(PRESET_FAMILY[set.c.preset], PRESET_NAME[set.c.preset]);
             break;

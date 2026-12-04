@@ -39,23 +39,23 @@ static inline AI float fm_sqrtf(float x);
 const char *const PRESET_NAME[NPRESET] = {
     "GRAND PIANO", "HARPSICHORD", "PIPE ORGAN", "STRINGS", "SOLO VIOLIN", "CELLO", "PIZZICATO", "HARP", "FLUTE",
     "FRENCH HORN", "CHOIR", "CELESTA", "GLOCKENSPIEL", "TUBULAR BELLS", "TIMPANI", "MUSIC BOX", "STRING ORCHESTRA",
-    "PIANO & STRINGS", "CATHEDRAL CHOIR", "PASTORALE", "TUTTI"};
+    "PIANO & STRINGS", "CATHEDRAL CHOIR", "PASTORALE", "TUTTI", "TAJ MAHAL FLUTE"};
 const char *const PRESET_FAMILY[NPRESET] = {
     "KEYBOARD", "KEYBOARD", "KEYBOARD", "STRINGS", "STRINGS", "STRINGS", "STRINGS", "STRINGS", "WOODWIND", "BRASS",
     "VOICES", "PERCUSSION", "PERCUSSION", "PERCUSSION", "PERCUSSION", "PERCUSSION", "ENSEMBLE", "ENSEMBLE", "ENSEMBLE",
-    "ENSEMBLE", "ENSEMBLE"};
+    "ENSEMBLE", "ENSEMBLE", "WOODWIND"};
 const uint16_t PRESET_INK[NPRESET] = {
     RGB(240, 200, 120), RGB(220, 170, 90), RGB(200, 160, 230), RGB(230, 120, 90), RGB(240, 140, 100), RGB(200, 100, 70),
     RGB(250, 160, 120), RGB(240, 210, 140), RGB(140, 210, 230), RGB(240, 190, 70), RGB(170, 200, 250), RGB(190, 230, 250),
     RGB(150, 220, 250), RGB(220, 220, 160), RGB(210, 130, 110), RGB(250, 190, 220), RGB(230, 120, 90), RGB(240, 200, 120),
-    RGB(170, 200, 250), RGB(140, 210, 160), RGB(250, 200, 90)};
+    RGB(170, 200, 250), RGB(140, 210, 160), RGB(250, 200, 90), RGB(245, 240, 225)};
 const char *const LAY_NAME[NLAY] = {"OFF", "+ STRINGS", "+ CHOIR", "+ ORGAN", "+ FLUTE 8VA"};
 const char *const SPL_NAME[NSPL] = {"OFF", "CELLO BASS", "PIZZICATO BASS", "HARP BASS", "TIMPANI"};
 const char *const TEMP_NAME[NTEMP] = {"EQUAL", "WERCKMEISTER III", "KIRNBERGER III", "VALLOTTI", "MEANTONE",
                                       "PYTHAGOREAN", "JUST (C)"};
 const char *const TEMP_ABOUT[NTEMP] = {"today's piano", "Bach's day, 1691", "Bach's pupil, 1779", "Italy, 1750s",
                                        "Renaissance: pure thirds", "medieval: pure fifths", "pure chords in C"};
-const char *const ROOM_NAME[NROOM] = {"DRY", "STUDIO", "CHAMBER", "CONCERT HALL", "CHURCH", "CATHEDRAL"};
+const char *const ROOM_NAME[NROOM] = {"DRY", "STUDIO", "CHAMBER", "CONCERT HALL", "CHURCH", "CATHEDRAL", "TAJ MAHAL"};
 const char *const D_NAME[ND] = {"SOLO", "DOUBLE", "TRIPLE", "QUADRUPLE"};
 const char *const ARP_NAME[NARP] = {"OFF", "ALBERTI", "ARPEGGIO", "HARP"};
 const uint16_t CONCERT_A[NPITCH] = {440, 442, 443, 432, 430, 415, 466};
@@ -103,6 +103,7 @@ static const part_t PRESET_PART[NPRESET][2] = {
     {PT(K_SMP, SI_CHOIR, 0, 1.0f, 0.2f, 0.60f, 0.0f), PT(K_SMP, SI_ORGAN, -1, 0.35f, 0.06f, 0.15f, 0.0f)},
     {PT(K_SMP, SI_FLUTE, 1, 0.9f, 0.05f, 0.20f, -0.25f), PT(K_SMP, SI_STRINGS, 0, 0.55f, 0.15f, 0.45f, 0.2f)},
     {PT(K_SMP, SI_STRINGS, 0, 0.9f, 0.08f, 0.40f, -0.3f), PT(K_SMP, SI_HORN, 0, 0.6f, 0.07f, 0.35f, 0.3f)},
+    {PT(K_SMP, SI_FLUTE, 0, 1.0f, 0.07f, 0.90f, 0.0f)},   /* one flute under the dome (TAJ MAHAL room) */
 };
 static const part_t LAYER_PART[NLAY] = {
     {K_NONE, 0, 0, 0, 0, 0, 0}, PT(K_SMP, SI_STRINGS, 0, 0.45f, 0.25f, 0.60f, -0.25f),
@@ -553,7 +554,8 @@ static int16_t pre_buf[PRE_N] PLAT_POOL;
 static uint32_t pre_w, pre_d;
 typedef struct { float size, rt60, damp, pre_ms; } room_t;
 static const room_t ROOM[NROOM] = {{0.5f, 0.3f, 8000.0f, 1.0f}, {0.45f, 0.7f, 7000.0f, 6.0f}, {0.7f, 1.3f, 6000.0f, 12.0f},
-                                   {1.1f, 2.3f, 5000.0f, 24.0f}, {1.45f, 3.8f, 3800.0f, 32.0f}, {1.8f, 6.5f, 3000.0f, 48.0f}};
+                                   {1.1f, 2.3f, 5000.0f, 24.0f}, {1.45f, 3.8f, 3800.0f, 32.0f}, {1.8f, 6.5f, 3000.0f, 48.0f},
+                                   {1.8f, 32.0f, 4200.0f, 52.0f}};   /* TAJ MAHAL: the marble dome, a note hangs ~20 s (the damping takes a third) */
 
 static PLAT_RAM_CODE void room_apply(void)
 {
