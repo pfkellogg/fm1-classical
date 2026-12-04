@@ -217,7 +217,9 @@ void app_say(const char *a, const char *b)
     if (ann_on()) {
         t[0] = 0;
         text_cat(t, ui.msg[0]);
-        if (ui.msg[1][0]) {
+        for (i = 0; ui.msg[0][i] && ui.msg[0][i] == ui.msg[1][i]; i++)
+            ;
+        if (ui.msg[1][0] && (ui.msg[0][i] || ui.msg[1][i])) {   /* "STRINGS / STRINGS": say it once */
             text_cat(t, " ");
             text_cat(t, ui.msg[1]);
         }
