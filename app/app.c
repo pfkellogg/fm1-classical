@@ -50,6 +50,105 @@ static void settings_defaults(void)
     set.c.tone = 10;
     set.c.tempo = 96;
 }
+/* ---------------------------------------------------- TAJ MAHAL IMPROVISATION --- */
+/* The last piece is written by the FM-1 itself, new at every PLAY: a slow flute line in D dorian, after Paul Horn's
+ * "Inside" (1968, played alone in the Taj Mahal). Phrases of 3 to 8 notes, mostly steps, a few quick turns, a leap now
+ * and then; each phrase ends long on D, A or F and then rests 2 to 8 s so the dome answers. About a third of the
+ * phrases echo the one before a fourth or a fifth away. The line climbs to its highest two thirds of the way in, then
+ * settles on a long D. At 60 a sixteenth is a quarter of a second. */
+static uint32_t im_rs;
+static uint32_t im_rnd(uint32_t n)
+{
+    im_rs ^= im_rs << 13;
+    im_rs ^= im_rs >> 17;
+    im_rs ^= im_rs << 5;
+    return im_rs % n;
+}
+static void improv_make(uint32_t seed)
+{
+    static const uint8_t SC[15] = {62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86};   /* D dorian, D4..D6 */
+    static const int8_t HOME[7] = {0, 2, 4, 7, 9, 11, 14};       /* D F A D F A D: where a phrase comes to rest */
+    int8_t prev[8];
+    uint32_t n = 0, at = 4, pn = 0;
+    int32_t d = 7;                       /* D5 */
+    im_rs = seed * 2654435761u | 1u;
+    while (n < IMPROV_N - 1u) {
+        uint32_t prog = n * 100u / IMPROV_N, len = 3u + im_rnd(6), k;
+        int32_t centre = prog < 65u ? 6 + (int32_t)(prog * 5u / 65u) : 11 - (int32_t)((prog - 65u) * 4u / 35u), shift = 0;
+        int echo = pn >= 3u && im_rnd(100) < 32u;
+        if (echo) {
+            len = pn;
+            shift = (im_rnd(2) ? 3 : 4) * (d < centre ? 1 : -1);
+        }
+        for (k = 0; k < len && n < IMPROV_N - 1u; k++) {
+            int32_t g, h;
+            uint32_t dur, vel = 70u + im_rnd(20);
+            if (echo)
+                g = prev[k] + shift;
+            else if (k == 0u)
+                g = d;
+            else {
+                uint32_t r = im_rnd(100);
+                int32_t dir = d < centre ? 1 : d > centre ? -1 : (im_rnd(2) ? 1 : -1);
+                if (im_rnd(100) < 30u)
+                    dir = -dir;
+                g = d + (r < 65u ? dir : r < 85u ? 2 * dir : (dir > 0 ? 4 : -3));
+            }
+            if (g < 0)
+                g = -g;
+            if (g > 14)
+                g = 28 - g;
+            if (k + 1u == len) {         /* the phrase comes to rest on the nearest D, F or A */
+                int32_t best = HOME[0];
+                for (h = 1; h < 7; h++)
+                    if ((HOME[h] > g ? HOME[h] - g : g - HOME[h]) < (best > g ? best - g : g - best))
+                        best = HOME[h];
+                g = best;
+                dur = 10u + im_rnd(11);
+                vel = 62u + im_rnd(12);
+            } else if (k == 0u)
+                dur = 4u + im_rnd(5);
+            else if (im_rnd(100) < 30u) {
+                dur = 1u + im_rnd(2);    /* a quick turn */
+                vel -= 8u;
+            } else
+                dur = 3u + im_rnd(4);
+            IMPROV[n].at = (uint16_t)at;
+            IMPROV[n].note = SC[g];
+            IMPROV[n].len = (uint8_t)dur;
+            IMPROV[n].part = 0;
+            IMPROV[n].vel = (uint8_t)vel;
+            n++;
+            if (!echo && k < 8u)
+                prev[k] = (int8_t)g;
+            at += dur;
+            d = g;
+        }
+        if (!echo)
+            pn = len < 8u ? len : 8u;
+        at += 8u + im_rnd(13) + (im_rnd(100) < 20u ? 12u : 0u);   /* the rest: the dome answers */
+        d += (int32_t)im_rnd(3) - 1;
+        if (d < 0)
+            d = 0;
+        if (d > 14)
+            d = 14;
+    }
+    IMPROV[n].at = (uint16_t)at;         /* the end: a long D */
+    IMPROV[n].note = 74;
+    IMPROV[n].len = 32;
+    IMPROV[n].part = 0;
+    IMPROV[n].vel = 66;
+}
+/* the flute's dome: TAJ MAHAL FLUTE (and its improvisation) take the room with them */
+static void taj_room(void)
+{
+    if (set.c.preset == P_TAJ && set.c.room != R_TAJ) {
+        set.c.room = R_TAJ;
+        if (set.c.verb < 14u)
+            set.c.verb = 14;
+    }
+}
+
 static void settings_load(void)
 {
     if (plat_store_load(OBJ_SETTINGS, &set, sizeof set) != (int)sizeof set || set.magic != SET_MAGIC
@@ -62,6 +161,7 @@ static void settings_load(void)
     set.c.metro = 0;
     if (eng_basic())
         set.c.out = 0;                   /* BASIC plays its own sound (a Rich's saved BIG SCREEN does not carry over) */
+    improv_make(plat_ms() + 1u);
 }
 
 /* ------------------------------------------------------------------- play --- */
@@ -380,6 +480,8 @@ static void input(void)
                 app_say("STOPPED", PC()->name);
             } else {
                 stop_piece();
+                if (set.piece == PIECE_IMPROV)
+                    improv_make(plat_ms());  /* a new one every time */
                 eng_play(PC()->ev, PC()->n, 0);
                 mode = M_PLAY;
                 ui.staff_t = plat_ms();      /* (the engine starts it at its next block) */
@@ -392,6 +494,8 @@ static void input(void)
                 app_say("LEARN", "OFF");
             } else {
                 stop_piece();
+                if (set.piece == PIECE_IMPROV)
+                    improv_make(plat_ms());
                 mode = M_LEARN;
                 learn_start();
                 app_say("LEARN", "PLAY THE LIT KEYS");
@@ -454,11 +558,7 @@ static void input(void)
         case EN_PRESET:
             set.c.preset = (uint8_t)((set.c.preset + NPRESET + (e > 0 ? 1u : NPRESET - 1u)) % NPRESET);
             changed(R_INFO);
-            if (set.c.preset == P_TAJ && set.c.room != R_TAJ) {   /* the flute needs its dome */
-                set.c.room = R_TAJ;
-                if (set.c.verb < 14u)
-                    set.c.verb = 14;
-            }
+            taj_room();
             say_sound();
             app_say(PRESET_FAMILY[set.c.preset], PRESET_NAME[set.c.preset]);
             break;
@@ -472,6 +572,9 @@ static void input(void)
                 stop_piece();
             set.piece = (uint8_t)((set.piece + NPIECE + (e > 0 ? 1u : NPIECE - 1u)) % NPIECE);
             set.c.preset = PC()->preset;     /* the piece's own instrument and tempo (change them after) */
+            taj_room();
+            if (set.piece == PIECE_IMPROV)
+                improv_make(plat_ms());
             set.c.tempo = PC()->tempo;
             changed(R_INFO | R_FOOT | R_STAFF);
             say_sound();

@@ -549,7 +549,10 @@ static const eng_ev_t PIECE7[64] = {
     {184, 48, 8, 1, 72},
 };
 typedef struct { const char *name, *who; uint8_t preset, tempo; const eng_ev_t *ev; uint16_t n; } piece_t;
-#define NPIECE 8u
+#define IMPROV_N 200u                    /* its notes (about four minutes) */
+static eng_ev_t IMPROV[IMPROV_N];
+#define NPIECE 9u
+#define PIECE_IMPROV 8u
 static const piece_t PIECES[NPIECE] = {
     {"ODE TO JOY", "BEETHOVEN", P_ORCHESTRA, 108, PIECE0, 62},
     {"FUR ELISE", "BEETHOVEN", P_PIANO, 72, PIECE1, 53},
@@ -559,4 +562,5 @@ static const piece_t PIECES[NPIECE] = {
     {"MINUET IN G", "PETZOLD", P_HARPSICHORD, 104, PIECE5, 44},
     {"LULLABY", "BRAHMS", P_MUSICBOX, 76, PIECE6, 43},
     {"TWINKLE THEME", "MOZART", P_PIANO, 100, PIECE7, 64},
+    {"TAJ MAHAL IMPROVISATION", "AFTER PAUL HORN", P_TAJ, 60, IMPROV, IMPROV_N},
 };

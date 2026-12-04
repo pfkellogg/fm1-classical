@@ -91,9 +91,14 @@ def emit():
         c += [f'    {{{t}, {n}, {ln}, {p}, {v}}},' for (t, n, ln, p, v) in ev]
         c.append('};')
     c.append('typedef struct { const char *name, *who; uint8_t preset, tempo; const eng_ev_t *ev; uint16_t n; } piece_t;')
-    c.append(f'#define NPIECE {len(PIECES)}u')
+    # the last piece is made by the FM-1 itself, new every time (app.c improv_make): its notes are in RAM
+    c.append('#define IMPROV_N 200u                    /* its notes (about four minutes) */')
+    c.append('static eng_ev_t IMPROV[IMPROV_N];')
+    c.append(f'#define NPIECE {len(PIECES) + 1}u')
+    c.append(f'#define PIECE_IMPROV {len(PIECES)}u')
     c.append('static const piece_t PIECES[NPIECE] = {')
     c += [f'    {{"{name}", "{who}", {preset}, {tempo}, PIECE{i}, {len(ev)}}},' for i, (name, who, preset, tempo, ev) in enumerate(PIECES)]
+    c.append('    {"TAJ MAHAL IMPROVISATION", "AFTER PAUL HORN", P_TAJ, 60, IMPROV, IMPROV_N},')
     c.append('};')
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'pieces.h'), 'w').write('\n'.join(c) + '\n')
     for name, who, preset, tempo, ev in PIECES:
