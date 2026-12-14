@@ -14,7 +14,10 @@ notes appear on a grand staff in FM-1 Big Screen.
 - **The printable guide (PDF, 4 pages, large print):** [aikellogg.com/classical/big-screen-classical-guide.pdf](https://aikellogg.com/classical/big-screen-classical-guide.pdf)
   (source: `docs/guide/guide.html`, printed with Chrome)
 - **Download page:** [aikellogg.com/classical](https://aikellogg.com/classical/), or the
-  [v1.2.0 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.2.0)
+  [v1.2.1 release](https://github.com/pfkellogg/fm1-classical/releases/tag/v1.2.1)
+- **New in 1.2.1:** MEANTONE corrected: E flat and B flat were 6.8 cents sharp; now true quarter-comma meantone
+  (E flat +20.5, B flat +17.1 cents from equal; the wolf fifth G sharp to E flat is 737.6 cents). Built with the open
+  pi32v2 LLVM toolchain and tested on a real FM-1.
 - **New in 1.2.0:** Inside the Taj Mahal, after Paul Horn's 1968 album recorded alone
   under its dome. KNOB 2 has a seventh room, **TAJ MAHAL** (a note hangs about 20 s); PRESETS has **TAJ MAHAL FLUTE**
   (one flute under the dome; choosing it takes you into that room); SELECT has a ninth piece, **TAJ MAHAL
@@ -130,7 +133,7 @@ FM-1, open [Install RICH](https://aikellogg.com/classical/rich/install/) in Chro
 updates itself (no M-Flasher, no download mode) and the page writes the instruments right after. Tested on a real FM-1
 2026-12-03: Rich 1.0 → Basic → Rich through the two pages, the harpsichord (from the instruments) playing after.
 
-Building both: `tools/make_editions.sh 1.2.0` (dist/basic, dist/rich, and each one's installer page in dist/site/).
+Building both: `tools/make_editions.sh 1.2.1` (dist/basic, dist/rich, and each one's installer page in dist/site/).
 Basic's samples: `tools/build_samples.py --basic`.
 
 ## Installing
